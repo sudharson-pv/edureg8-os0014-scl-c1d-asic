@@ -1,0 +1,150 @@
+# KLayout LVS-engine geometric M1/V1/M2 connectivity verifier (flat mode for exact unique cluster IDs)
+source($input, $top_cell)
+flat
+m1 = polygons(8, 0)
+v1 = polygons(9, 0)
+m2 = polygons(10, 0)
+connect(m1, v1)
+connect(v1, m2)
+
+netlist
+l2n = l2n_data
+top_ckt = l2n.netlist.circuit_by_name($top_cell)
+
+pwr_probes = {
+  "PVDD01_S"       => [3213.0,  200.0, :m1m2],
+  "PVDD01_N"       => [1813.0, 4800.0, :m1m2],
+  "PVDD01_W"       => [ 200.0, 1813.0, :m1m2],
+  "PVDD01_E"       => [4800.0, 3213.0, :m1m2],
+  "PVSS01_S"       => [1813.0,  200.0, :m2],
+  "PVSS01_N"       => [3213.0, 4800.0, :m2],
+  "PVSS01_W"       => [ 200.0, 3213.0, :m2],
+  "PVSS01_E"       => [4800.0, 1813.0, :m2],
+  "CORE_VDD_W"     => [ 423.0, 1000.0, :m2],
+  "CORE_VDD_S"     => [1000.0,  458.7, :m1],
+  "CORE_VDD_ROW0"  => [ 600.0,  584.4, :m1],
+  "CORE_VDD_ROW40" => [ 600.0, 4480.4, :m1],
+  "CORE_VSS_W"     => [ 465.0, 1000.0, :m2],
+  "CORE_VSS_S"     => [1000.0,  500.7, :m1],
+  "CORE_VSS_ROW0"  => [ 600.0,  535.7, :m1],
+  "CORE_VSS_ROW40" => [ 600.0, 4431.7, :m1],
+}
+
+pad_probes = {
+  "ERROR"        => [ 304.9,  892.525], "OVERFLOW"     => [ 304.9, 1592.525],
+  "CARRY"        => [ 304.9, 2642.525], "ZERO"         => [ 304.9, 3692.525],
+  "BUSY"         => [ 304.9, 4392.525],
+  "ENTRY[2]"     => [4695.1,  521.050], "REG_VALID[6]" => [4695.1,  892.525],
+  "ENTRY[3]"     => [4695.1, 1221.050], "REG_VALID[7]" => [4695.1, 1592.525],
+  "LED_DATA[0]"  => [4695.1, 2642.525], "LED_DATA[1]"  => [4695.1, 3692.525],
+  "LED_DATA[2]"  => [4695.1, 4392.525],
+  "REG_VALID[0]" => [ 542.525,  304.9], "CLK"          => [ 871.050,  304.9],
+  "REG_VALID[1]" => [1242.525,  304.9], "RESET_N"      => [1571.050,  304.9],
+  "REG_VALID[2]" => [2292.525,  304.9], "LOAD"         => [2621.050,  304.9],
+  "REG_VALID[3]" => [2992.525,  304.9], "ENTRY[0]"     => [3671.050,  304.9],
+  "REG_VALID[4]" => [4042.525,  304.9], "ENTRY[1]"     => [4371.050,  304.9],
+  "REG_VALID[5]" => [4742.525,  304.9],
+  "STEP[4]"      => [ 542.525, 4695.1], "STEP[3]"      => [1242.525, 4695.1],
+  "STEP[2]"      => [1592.575, 4695.1], "STEP[1]"      => [2292.525, 4695.1],
+  "STEP[0]"      => [2642.575, 4695.1], "LED_DATA[7]"  => [2992.525, 4695.1],
+  "LED_DATA[6]"  => [3692.575, 4695.1], "LED_DATA[5]"  => [4042.525, 4695.1],
+  "LED_DATA[4]"  => [4392.475, 4695.1], "LED_DATA[3]"  => [4742.525, 4695.1],
+}
+
+def probe(l2n_obj, layer, x_um, y_um)
+  net = l2n_obj.probe_net(layer.data, RBA::DPoint.new(x_um, y_um))
+  net ? net.cluster_id : nil
+end
+
+vdd_ids = []
+vss_ids = []
+pwr_rows = []
+pwr_probes.each do |k, (x, y, sel)|
+  ids = []
+  ids << probe(l2n, m1, x, y) if sel == :m1 || sel == :m1m2
+  ids << probe(l2n, m2, x, y) if sel == :m2 || sel == :m1m2
+  ids = ids.compact.uniq
+  vdd_ids.concat(ids) if k.include?("PVDD")
+  vss_ids.concat(ids) if k.include?("PVSS")
+  pwr_rows << [k, ids]
+end
+vdd_ids.uniq!
+vss_ids.uniq!
+
+sig_rows = []
+seen = {}
+conflicts = []
+pad_probes.sort.each do |sname, (x, y)|
+  nid = probe(l2n, m2, x, y)
+  st = "PASS"
+  if nid.nil?
+    st = "FAIL (OPEN at pad)"
+    conflicts << [sname, st]
+  else
+    if vdd_ids.include?(nid)
+      st = "FAIL (SHORT TO VDD)"
+      conflicts << [sname, st]
+    elsif vss_ids.include?(nid)
+      st = "FAIL (SHORT TO VSS)"
+      conflicts << [sname, st]
+    elsif seen.key?(nid)
+      st = "FAIL (SHORT TO #{seen[nid]})"
+      conflicts << [sname, st]
+    else
+      seen[nid] = sname
+    end
+  end
+  v1_cnt = 0
+  m1_cnt = 0
+  if nid
+    net_obj = top_ckt.each_net.find { |n| n.cluster_id == nid }
+    if net_obj
+      v1_cnt = l2n.shapes_of_net(net_obj, v1.data, true).size
+      m1_cnt = l2n.shapes_of_net(net_obj, m1.data, true).size
+    end
+  end
+  sig_rows << [sname, x, y, nid, st, m1_cnt, v1_cnt]
+end
+
+all_pvdd = (vdd_ids.size == 1) && pwr_rows.select { |k, _| k.include?("PVDD") }.all? { |_, ids| ids == vdd_ids }
+all_pvss = (vss_ids.size == 1) && pwr_rows.select { |k, _| k.include?("PVSS") }.all? { |_, ids| ids == vss_ids }
+all_cvdd = pwr_rows.select { |k, _| k.include?("CORE_VDD") }.all? { |_, ids| ids == vdd_ids }
+all_cvss = pwr_rows.select { |k, _| k.include?("CORE_VSS") }.all? { |_, ids| ids == vss_ids }
+vdd_vss_short = !(vdd_ids & vss_ids).empty?
+
+out = []
+out << "# Stage 3 ECO Full-Chip Geometric & Power Connectivity Verification"
+out << ""
+out << "**GDS Verified:** `#{$input}`"
+out << "**Top Cell:** `#{$top_cell}`"
+out << ""
+out << "## 1. Power & Ground Pad-to-Core Connectivity (Defect B)"
+out << ""
+out << "- **All 4 PVDD01 pads electrically unified:** `#{all_pvdd}` (cluster: `#{vdd_ids.inspect}`)"
+out << "- **All 4 PVSS01 pads electrically unified:** `#{all_pvss}` (cluster: `#{vss_ids.inspect}`)"
+out << "- **Core VDD ring + Row0 + Row40 connected to PVDD01:** `#{all_cvdd}`"
+out << "- **Core VSS ring + Row0 + Row40 connected to PVSS01:** `#{all_cvss}`"
+out << "- **VDD-to-VSS short anywhere on die:** `#{vdd_vss_short}`"
+out << ""
+out << "| Probe Location | Cluster IDs | Matches Target Rail |"
+out << "|---|---|---|"
+pwr_rows.each do |k, ids|
+  tgt = k.include?("VDD") ? vdd_ids : vss_ids
+  ok = (ids == tgt && ids.size == 1)
+  out << "| `#{k}` | `#{ids.inspect}` | `#{ok ? 'PASS' : 'FAIL'}` |"
+end
+out << ""
+out << "## 2. All 33 Signal Pad-to-Core Connectivity & Short/Open Audit (Defects A, B, C)"
+out << ""
+out << "- **Signal pin conflicts / shorts / opens:** `#{conflicts.size}`"
+out << ""
+out << "| Signal Pin | Pad Probe (um) | Cluster ID | Isolation Status | Core Shapes |"
+out << "|---|---|---|---|---|"
+sig_rows.each do |sname, x, y, nid, st, m1c, v1c|
+  out << "| `#{sname}` | `(#{x}, #{y})` | `#{nid}` | `#{st}` | `M1=#{m1c}, V1=#{v1c}` |"
+end
+
+File.write($report, out.join("\n") + "\n")
+puts out[0..14].join("\n")
+puts "SUMMARY: PVDD=#{all_pvdd} PVSS=#{all_pvss} CVDD=#{all_cvdd} CVSS=#{all_cvss} SHORT=#{vdd_vss_short} SIG_CONFLICTS=#{conflicts.size}"
+exit 1 unless all_pvdd && all_pvss && all_cvdd && all_cvss && !vdd_vss_short && conflicts.empty?

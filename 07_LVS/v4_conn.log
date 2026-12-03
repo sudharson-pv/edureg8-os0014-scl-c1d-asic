@@ -1,0 +1,16 @@
+# Stage 3 ECO Full-Chip Geometric & Power Connectivity Verification
+
+**GDS Verified:** `/home/echiphub/final_folder/EDUREG8_STAGE10_TAPEOUT_SUBMISSION/submission/OS0014_EDUREG8_28112026_v4.gds`
+**Top Cell:** `OS0014`
+
+## 1. Power & Ground Pad-to-Core Connectivity (Defect B)
+
+- **All 4 PVDD01 pads electrically unified:** `true` (cluster: `[26]`)
+- **All 4 PVSS01 pads electrically unified:** `true` (cluster: `[1]`)
+- **Core VDD ring + Row0 + Row40 connected to PVDD01:** `true`
+- **Core VSS ring + Row0 + Row40 connected to PVSS01:** `true`
+- **VDD-to-VSS short anywhere on die:** `false`
+
+| Probe Location | Cluster IDs | Matches Target Rail |
+|---|---|---|
+SUMMARY: PVDD=true PVSS=true CVDD=true CVSS=true SHORT=false SIG_CONFLICTS=0

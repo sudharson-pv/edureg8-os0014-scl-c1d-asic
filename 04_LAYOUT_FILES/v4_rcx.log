@@ -1,0 +1,27 @@
+OpenROAD 26Q4-572-g0e9ae8c4fd 
+Features included (+) or not (-): -GPU +GUI +Python
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ODB-0227] LEF file: /labroot/pdk_c1d_overlay/sclc1d/libs.ref/digital_c1d/lef/tech_c1d.lef, created 6 layers, 1 vias
+[INFO ODB-0227] LEF file: /home/echiphub/final_folder/EDUREG8_STAGE9_FINAL_RELEASE/floorplan/core_c1d_grid005.lef, created 68 library cells
+[INFO ODB-0127] Reading DEF file: /home/echiphub/final_folder/EDUREG8_STAGE9_FINAL_RELEASE/routing/edureg8_eco_route.def
+[INFO ODB-0128] Design: edureg8_chip
+[INFO ODB-0130]     Created 33 pins.
+[INFO ODB-0131]     Created 3385 components and 15094 component-terminals.
+[INFO ODB-0132]     Created 2 special nets and 6770 connections.
+[INFO ODB-0133]     Created 3532 nets and 8314 connections.
+[INFO ODB-0134] Finished DEF file: /home/echiphub/final_folder/EDUREG8_STAGE9_FINAL_RELEASE/routing/edureg8_eco_route.def
+[WARNING STA-0345] current scale 1e-03 does not match library scale 1e-06.
+[INFO RCX-0431] Defined process_corner X with ext_model_index 0
+[INFO RCX-0029] Defined extraction corner X
+[WARNING RCX-0514] The ext_model_file option is deprecated. Use set_extraction_rules_file command instead.
+[INFO RCX-0435] Reading extraction model file /labroot/pdk_c1d_overlay/sclc1d/libs.tech/openrcx/scl_c1d.rcx.lib ...
+[INFO RCX-0436] RC segment generation edureg8_chip (max_merge_res 50.0) ...
+[INFO RCX-0040] Final 6299 rc segments
+[INFO RCX-0439] Coupling Cap extraction edureg8_chip ...
+[INFO RCX-0440] Coupling threshhold is 0.1000 fF, coupling capacitance less than 0.1000 fF will be grounded.
+[INFO RCX-0442] 57% of 26773 wires extracted
+[INFO RCX-0442] 100% of 26773 wires extracted
+[INFO RCX-0045] Extract 3532 nets, 9657 rsegs, 9657 caps, 17906 ccs
+[INFO RCX-0443] 3532 nets finished
+INFO: Wrote OpenRCX SPEF -> /home/echiphub/final_folder/EDUREG8_STAGE9_FINAL_RELEASE/pex/edureg8_eco.spef

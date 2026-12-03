@@ -1,0 +1,370 @@
+OpenSTA 3.1.0 4f8d3ae6bd Copyright (c) 2026, Parallax Software, Inc.
+License GPLv3: GNU GPL version 3 <http://gnu.org/licenses/gpl.html>
+
+This is free software, and you are free to change and redistribute it
+under certain conditions; type `show_copying' for details. 
+This program comes with ABSOLUTELY NO WARRANTY; for details type `show_warranty'.
+==================================================================
+1. CORE-LEVEL POST-ROUTE STA (TYP, 0.9937 pF OPAD04/IN1 load)
+==================================================================
+Warning 345: edureg8_core_eco.sdc line 6, current scale 1e-03 does not match library scale 1e-06.
+--- SETUP (MAX) ---
+Warning 168: v4_sta.tcl line 1, unknown field nets.
+Startpoint: _1027_ (rising edge-triggered flip-flop clocked by CLK)
+Endpoint: _1272_ (rising edge-triggered flip-flop clocked by CLK)
+Path Group: CLK
+Path Type: max
+
+     Cap     Slew    Delay     Time   Description
+---------------------------------------------------------------------------
+                     0.000    0.000   clock CLK (rise edge)
+                     5.116    5.116   clock network delay (propagated)
+            0.576    0.000    5.116 ^ _1027_/C (DFCL11)
+   0.017    0.377    2.152    7.268 ^ _1027_/Q (DFCL11)
+            0.377    0.000    7.268 ^ fanout1349/IN1 (DELBUF)
+   0.035    0.662    1.157    8.426 ^ fanout1349/OUT1 (DELBUF)
+            0.662    0.000    8.426 ^ load_slew1351/IN1 (DELBUF)
+   0.066    0.757    1.281    9.707 ^ load_slew1351/OUT1 (DELBUF)
+            0.757    0.000    9.707 ^ fanout1347/IN1 (DELBUF)
+   0.083    0.810    1.336   11.043 ^ fanout1347/OUT1 (DELBUF)
+            0.810    0.000   11.043 ^ load_slew1348/IN1 (DELBUF)
+   0.181    1.115    1.528   12.571 ^ load_slew1348/OUT1 (DELBUF)
+            1.115    0.000   12.572 ^ _1049_/IN1 (INVR01)
+   0.035    0.583    0.452   13.024 v _1049_/OUT1 (INVR01)
+            0.583    0.000   13.024 v s8fan_8_g1_b/IN1 (DELBUF)
+   0.114    0.810    1.357   14.381 v s8fan_8_g1_b/OUT1 (DELBUF)
+            0.810    0.000   14.381 v _1151_/IN3 (NOR300)
+   0.017    1.502    0.825   15.206 ^ _1151_/OUT1 (NOR300)
+            1.502    0.000   15.206 ^ wire946/IN1 (DELBUF)
+   0.017    0.608    1.370   16.576 ^ wire946/OUT1 (DELBUF)
+            0.608    0.000   16.576 ^ wire945/IN1 (DELBUF)
+   0.037    0.667    1.211   17.787 ^ wire945/OUT1 (DELBUF)
+            0.667    0.000   17.787 ^ max_cap944/IN1 (DELBUF)
+   0.017    0.607    1.186   18.973 ^ max_cap944/OUT1 (DELBUF)
+            0.607    0.000   18.973 ^ wire943/IN1 (DELBUF)
+   0.017    0.607    1.173   20.145 ^ wire943/OUT1 (DELBUF)
+            0.607    0.000   20.145 ^ wire942/IN1 (DELBUF)
+   0.018    0.608    1.173   21.319 ^ wire942/OUT1 (DELBUF)
+            0.608    0.000   21.319 ^ fanout941/IN1 (DELBUF)
+   0.035    0.661    1.207   22.526 ^ fanout941/OUT1 (DELBUF)
+            0.661    0.000   22.526 ^ fanout937/IN1 (DELBUF)
+   0.035    0.660    1.219   23.745 ^ fanout937/OUT1 (DELBUF)
+            0.660    0.000   23.745 ^ fanout934/IN1 (DELBUF)
+   0.062    0.745    1.273   25.018 ^ fanout934/OUT1 (DELBUF)
+            0.745    0.000   25.018 ^ wire935/IN1 (DELBUF)
+   0.044    0.691    1.257   26.275 ^ wire935/OUT1 (DELBUF)
+            0.691    0.000   26.275 ^ _1159_/C (AOI401)
+   0.044    0.523    1.573   27.848 v _1159_/OUT1 (AOI401)
+            0.523    0.000   27.848 v _1161_/IN3 (NND401)
+   0.017    0.410    1.060   28.909 ^ _1161_/OUT1 (NND401)
+            0.410    0.000   28.909 ^ wire592/IN1 (DELBUF)
+   0.019    0.611    1.132   30.041 ^ wire592/OUT1 (DELBUF)
+            0.611    0.000   30.041 ^ wire591/IN1 (DELBUF)
+   0.017    0.607    1.174   31.214 ^ wire591/OUT1 (DELBUF)
+            0.607    0.000   31.214 ^ wire1790/IN1 (DELBUF)
+   0.017    0.607    1.173   32.387 ^ wire1790/OUT1 (DELBUF)
+            0.607    0.000   32.387 ^ wire2111/IN1 (DELBUF)
+   0.248    1.319    1.597   33.984 ^ wire2111/OUT1 (DELBUF)
+            1.319    0.000   33.984 ^ _0580__mx201b/D1 (MX201B)
+   0.050    0.985    0.712   34.696 v _0580__mx201b/OUTB (MX201B)
+            0.985    0.000   34.696 v _0580__inv/IN1 (INVR01)
+   0.035    0.583    0.305   35.001 ^ _0580__inv/OUT1 (INVR01)
+            0.583    0.000   35.001 ^ max_cap2110/IN1 (DELBUF)
+   0.017    0.607    1.167   36.168 ^ max_cap2110/OUT1 (DELBUF)
+            0.607    0.000   36.168 ^ fanout499/IN1 (DELBUF)
+   0.162    1.053    1.450   37.618 ^ fanout499/OUT1 (DELBUF)
+            1.053    0.000   37.618 ^ load_slew500/IN1 (DELBUF)
+   0.161    1.054    1.546   39.164 ^ load_slew500/OUT1 (DELBUF)
+            1.054    0.000   39.164 ^ _0636_/IN1 (NND201)
+   0.100    1.205    0.553   39.717 v _0636_/OUT1 (NND201)
+            1.205    0.000   39.717 v _0637__mx201b/A0 (MX201B)
+   0.050    0.890    0.910   40.627 ^ _0637__mx201b/OUTB (MX201B)
+            0.890    0.000   40.627 ^ _0637__inv/IN1 (INVR01)
+   0.035    0.523    0.417   41.044 v _0637__inv/OUT1 (INVR01)
+            0.523    0.000   41.044 v max_cap1769/IN1 (DELBUF)
+   0.017    0.561    1.139   42.183 v max_cap1769/OUT1 (DELBUF)
+            0.561    0.000   42.183 v max_cap412/IN1 (DELBUF)
+   0.065    0.682    1.248   43.430 v max_cap412/OUT1 (DELBUF)
+            0.682    0.000   43.430 v _0639_/IN2 (NOR200)
+   0.050    1.197    0.521   43.951 ^ _0639_/OUT1 (NOR200)
+            1.197    0.000   43.951 ^ _0640_/IN2 (NOR201)
+   0.186    0.862    1.724   45.675 v _0640_/OUT1 (NOR201)
+            0.862    0.000   45.675 v _0653_/B (ADNR01)
+   0.017    0.937    0.703   46.378 ^ _0653_/OUT1 (ADNR01)
+            0.937    0.000   46.378 ^ wire273/IN1 (DELBUF)
+   0.116    0.914    1.442   47.820 ^ wire273/OUT1 (DELBUF)
+            0.914    0.000   47.820 ^ load_slew272/IN1 (DELBUF)
+   0.083    0.811    1.371   49.191 ^ load_slew272/OUT1 (DELBUF)
+            0.811    0.000   49.191 ^ _0669_/A (ORND01)
+   0.017    1.134    0.832   50.022 v _0669_/OUT1 (ORND01)
+            1.134    0.000   50.022 v wire254/IN1 (DELBUF)
+   0.017    0.565    1.299   51.321 v wire254/OUT1 (DELBUF)
+            0.565    0.000   51.321 v wire253/IN1 (DELBUF)
+   0.117    0.797    1.359   52.680 v wire253/OUT1 (DELBUF)
+            0.797    0.000   52.680 v max_cap252/IN1 (DELBUF)
+   0.083    0.731    1.347   54.027 v max_cap252/OUT1 (DELBUF)
+            0.731    0.000   54.027 v _0685_/A (ADNR01)
+   0.017    0.915    0.574   54.602 ^ _0685_/OUT1 (ADNR01)
+            0.915    0.000   54.602 ^ wire234/IN1 (DELBUF)
+   0.100    0.865    1.406   56.007 ^ wire234/OUT1 (DELBUF)
+            0.865    0.000   56.007 ^ _0701_/A (ORND01)
+   0.017    1.142    0.837   56.844 v _0701_/OUT1 (ORND01)
+            1.142    0.000   56.844 v wire183/IN1 (DELBUF)
+   0.100    0.780    1.473   58.317 v wire183/OUT1 (DELBUF)
+            0.780    0.000   58.317 v _0723_/A (ADNR01)
+   0.018    0.897    0.577   58.895 ^ _0723_/OUT1 (ADNR01)
+            0.897    0.000   58.895 ^ wire148/IN1 (DELBUF)
+   0.114    0.907    1.429   60.323 ^ wire148/OUT1 (DELBUF)
+            0.907    0.000   60.323 ^ load_slew147/IN1 (DELBUF)
+   0.077    0.792    1.357   61.680 ^ load_slew147/OUT1 (DELBUF)
+            0.792    0.000   61.680 ^ _0734_/B (ORND01)
+   0.017    1.218    0.588   62.269 v _0734_/OUT1 (ORND01)
+            1.218    0.000   62.269 v wire101/IN1 (DELBUF)
+   0.034    0.611    1.357   63.625 v wire101/OUT1 (DELBUF)
+            0.611    0.000   63.625 v fanout100/IN1 (DELBUF)
+   0.099    0.771    1.333   64.958 v fanout100/OUT1 (DELBUF)
+            0.771    0.000   64.958 v _0741_/IN1 (XNR201)
+   0.076    0.671    1.658   66.616 v _0741_/OUT1 (XNR201)
+            0.671    0.000   66.616 v _0749_/B (ORND01)
+   0.018    1.129    0.575   67.191 ^ _0749_/OUT1 (ORND01)
+            1.129    0.000   67.191 ^ wire54/IN1 (DELBUF)
+   0.034    0.660    1.321   68.512 ^ wire54/OUT1 (DELBUF)
+            0.660    0.000   68.512 ^ wire52/IN1 (DELBUF)
+   0.017    0.607    1.184   69.697 ^ wire52/OUT1 (DELBUF)
+            0.607    0.000   69.697 ^ fanout48/IN1 (DELBUF)
+   0.050    0.709    1.238   70.935 ^ fanout48/OUT1 (DELBUF)
+            0.709    0.000   70.935 ^ wire49/IN1 (DELBUF)
+   0.018    0.609    1.196   72.131 ^ wire49/OUT1 (DELBUF)
+            0.609    0.000   72.131 ^ fanout47/IN1 (DELBUF)
+   0.017    0.607    1.173   73.304 ^ fanout47/OUT1 (DELBUF)
+            0.607    0.000   73.304 ^ wire1702/IN1 (DELBUF)
+   0.019    0.612    1.176   74.480 ^ wire1702/OUT1 (DELBUF)
+            0.612    0.000   74.480 ^ wire2032/IN1 (DELBUF)
+   0.035    0.661    1.208   75.689 ^ wire2032/OUT1 (DELBUF)
+            0.661    0.000   75.689 ^ fanout42/IN1 (DELBUF)
+   0.035    0.661    1.219   76.908 ^ fanout42/OUT1 (DELBUF)
+            0.661    0.000   76.908 ^ fanout38/IN1 (DELBUF)
+   0.035    0.662    1.220   78.128 ^ fanout38/OUT1 (DELBUF)
+            0.662    0.000   78.128 ^ fanout32/IN1 (DELBUF)
+   0.035    0.660    1.219   79.347 ^ fanout32/OUT1 (DELBUF)
+            0.660    0.000   79.347 ^ wire33/IN1 (DELBUF)
+   0.017    0.607    1.184   80.531 ^ wire33/OUT1 (DELBUF)
+            0.607    0.000   80.531 ^ wire1680/IN1 (DELBUF)
+   0.017    0.607    1.173   81.704 ^ wire1680/OUT1 (DELBUF)
+            0.607    0.000   81.704 ^ wire2014/IN1 (DELBUF)
+   0.249    1.323    1.600   83.304 ^ wire2014/OUT1 (DELBUF)
+            1.323    0.000   83.304 ^ _1126__mx201b/D0 (MX201B)
+   0.050    0.985    0.712   84.016 v _1126__mx201b/OUTB (MX201B)
+            0.985    0.000   84.016 v _1126__inv/IN1 (INVR01)
+   0.017    0.534    0.269   84.285 ^ _1126__inv/OUT1 (INVR01)
+            0.534    0.000   84.285 ^ wire13/IN1 (DELBUF)
+   0.169    1.073    1.445   85.731 ^ wire13/OUT1 (DELBUF)
+            1.073    0.000   85.731 ^ _1272_/D (DFCL11)
+                             85.731   data arrival time
+
+                  1000.000 1000.000   clock CLK (rise edge)
+                     5.126 1005.126   clock network delay (propagated)
+                    -5.000 1000.126   clock uncertainty
+                     0.000 1000.126   clock reconvergence pessimism
+                           1000.126 ^ _1272_/C (DFCL11)
+                    -0.810  999.316   library setup time
+                            999.316   data required time
+---------------------------------------------------------------------------
+                            999.316   data required time
+                            -85.731   data arrival time
+---------------------------------------------------------------------------
+                            913.586   slack (MET)
+
+
+--- HOLD (MIN) ---
+Warning 168: v4_sta.tcl line 1, unknown field nets.
+Startpoint: _0822_ (rising edge-triggered flip-flop clocked by CLK)
+Endpoint: _0823_ (rising edge-triggered flip-flop clocked by CLK)
+Path Group: CLK
+Path Type: min
+
+     Cap     Slew    Delay     Time   Description
+---------------------------------------------------------------------------
+                     0.000    0.000   clock CLK (rise edge)
+                     5.126    5.126   clock network delay (propagated)
+            0.590    0.000    5.126 ^ _0822_/C (DFCL11)
+   0.169    0.721    2.355    7.481 ^ _0822_/Q (DFCL11)
+            0.721    0.000    7.481 ^ _0823_/D (DFCL11)
+                              7.481   data arrival time
+
+                     0.000    0.000   clock CLK (rise edge)
+                     5.126    5.126   clock network delay (propagated)
+                     0.500    5.626   clock uncertainty
+                     0.000    5.626   clock reconvergence pessimism
+                              5.626 ^ _0823_/C (DFCL11)
+                     0.204    5.830   library hold time
+                              5.830   data required time
+---------------------------------------------------------------------------
+                              5.830   data required time
+                             -7.481   data arrival time
+---------------------------------------------------------------------------
+                              1.651   slack (MET)
+
+
+--- WNS / TNS / CLOCK SKEW ---
+wns max 0.00
+tns max 0.00
+Clock CLK
+   5.13 source latency _1256_/C ^
+  -5.12 target latency _1287_/C ^
+   5.00 clock uncertainty
+   0.00 CRPR
+--------------
+   5.01 setup skew
+
+Clock CLK
+   5.12 source latency _1027_/C ^
+  -5.13 target latency _1256_/C ^
+  -0.50 clock uncertainty
+   0.00 CRPR
+--------------
+  -0.51 hold skew
+
+--- ELECTRICAL VIOLATORS (SLEW / CAP / FANOUT) ---
+--- POWER ESTIMATE ---
+Group                  Internal  Switching    Leakage      Total
+                          Power      Power      Power      Power (Watts)
+----------------------------------------------------------------
+Sequential             1.18e-03   9.06e-07   1.03e-07   1.18e-03  34.1%
+Combinational          3.28e-04   1.16e-04   3.34e-07   4.45e-04  12.9%
+Clock                  1.22e-03   6.15e-04   2.62e-08   1.83e-03  53.0%
+Macro                  0.00e+00   0.00e+00   0.00e+00   0.00e+00   0.0%
+Pad                    0.00e+00   0.00e+00   0.00e+00   0.00e+00   0.0%
+----------------------------------------------------------------
+Total                  2.72e-03   7.33e-04   4.63e-07   3.45e-03 100.0%
+                          78.8%      21.2%       0.0%
+==================================================================
+2. CORE-LEVEL WORST-CASE SLOW (MAX) & FAST (MIN) CORNERS
+==================================================================
+--- CORNER: max ---
+Warning 345: edureg8_core_eco.sdc line 6, current scale 1e-03 does not match library scale 1e-06.
+wns max 0.00
+tns max 0.00
+Startpoint                           Endpoint                               Slack
+--------------------------------------------------------------------------------
+_1027_/Q (DFCL11)                    _1272_/D (DFCL11)                     897.12
+
+Startpoint                           Endpoint                               Slack
+--------------------------------------------------------------------------------
+LOAD (input)                         _0822_/D (DFCL11)                       1.79
+
+--- CORNER: min ---
+Warning 345: edureg8_core_eco.sdc line 6, current scale 1e-03 does not match library scale 1e-06.
+wns max 0.00
+tns max 0.00
+Startpoint                           Endpoint                               Slack
+--------------------------------------------------------------------------------
+_1045_/Q (edureg8_chip)              STEP[1] (output)                      946.84
+
+Startpoint                           Endpoint                               Slack
+--------------------------------------------------------------------------------
+_0822_/Q (DFCL11)                    _0823_/D (DFCL11)                       0.58
+
+==================================================================
+3. PACKAGE-LEVEL STA (7x IPAD00 + 26x OPAD04 driving 15.0 pF)
+==================================================================
+Warning 1140: /labroot/pdk_c1d_overlay/sclc1d/libs.ref/digital_c1d/lib/c1d_core_typ.lib line 17, library c1d_core_typ already exists.
+Warning 345: edureg8_pkg_eco.sdc line 2, current scale 1e-03 does not match library scale 1e-06.
+--- PKG SETUP / HOLD / WNS / TNS ---
+wns max 0.00
+tns max 0.00
+Startpoint                           Endpoint                               Slack
+--------------------------------------------------------------------------------
+u_core/_1027_/Q (DFCL11)             u_core/_1272_/D (DFCL11)              913.59
+
+Startpoint                           Endpoint                               Slack
+--------------------------------------------------------------------------------
+u_core/_0822_/Q (DFCL11)             u_core/_0823_/D (DFCL11)                1.65
+
+--- PKG OUTPUT PATHS (15 pF EXTERNAL LOAD) ---
+Startpoint                           Endpoint                               Slack
+--------------------------------------------------------------------------------
+u_core/_1045_/Q (edureg8_pkg_top)    PAD_STEP[1] (output)                  927.88
+
+--- PKG ELECTRICAL VIOLATORS ---
+max slew
+
+Pin                                    Limit    Slew   Slack
+------------------------------------------------------------
+u_pad_e0/IN1                            2.50    5.00   -2.50 (VIOLATED)
+u_pad_e1/IN1                            2.50    5.00   -2.50 (VIOLATED)
+u_pad_e2/IN1                            2.50    5.00   -2.50 (VIOLATED)
+u_pad_e3/IN1                            2.50    5.00   -2.50 (VIOLATED)
+u_pad_load/IN1                          2.50    5.00   -2.50 (VIOLATED)
+u_pad_rstn/IN1                          2.50    5.00   -2.50 (VIOLATED)
+u_core/input1/IN1                       2.50    4.98   -2.48 (VIOLATED)
+u_core/input2/IN1                       2.50    4.98   -2.48 (VIOLATED)
+u_core/input3/IN1                       2.50    4.98   -2.48 (VIOLATED)
+u_core/input4/IN1                       2.50    4.98   -2.48 (VIOLATED)
+u_core/input5/IN1                       2.50    4.98   -2.48 (VIOLATED)
+u_core/input6/IN1                       2.50    4.98   -2.48 (VIOLATED)
+u_pad_e0/OUT1                           2.50    4.98   -2.48 (VIOLATED)
+u_pad_e1/OUT1                           2.50    4.98   -2.48 (VIOLATED)
+u_pad_e2/OUT1                           2.50    4.98   -2.48 (VIOLATED)
+u_pad_e3/OUT1                           2.50    4.98   -2.48 (VIOLATED)
+u_pad_load/OUT1                         2.50    4.98   -2.48 (VIOLATED)
+u_pad_rstn/OUT1                         2.50    4.98   -2.48 (VIOLATED)
+u_pad_ld5/PAD                           2.50    4.76   -2.26 (VIOLATED)
+u_pad_busy/PAD                          2.50    4.76   -2.26 (VIOLATED)
+u_pad_err/PAD                           2.50    4.76   -2.26 (VIOLATED)
+u_pad_c/PAD                             2.50    4.76   -2.26 (VIOLATED)
+u_pad_rv0/PAD                           2.50    4.76   -2.26 (VIOLATED)
+u_pad_rv6/PAD                           2.50    4.76   -2.26 (VIOLATED)
+u_pad_v/PAD                             2.50    4.76   -2.26 (VIOLATED)
+u_pad_ld0/PAD                           2.50    4.76   -2.26 (VIOLATED)
+u_pad_ld1/PAD                           2.50    4.76   -2.26 (VIOLATED)
+u_pad_ld2/PAD                           2.50    4.76   -2.26 (VIOLATED)
+u_pad_ld3/PAD                           2.50    4.76   -2.26 (VIOLATED)
+u_pad_ld4/PAD                           2.50    4.76   -2.26 (VIOLATED)
+u_pad_ld6/PAD                           2.50    4.76   -2.26 (VIOLATED)
+u_pad_rv1/PAD                           2.50    4.76   -2.26 (VIOLATED)
+u_pad_rv2/PAD                           2.50    4.76   -2.26 (VIOLATED)
+u_pad_rv3/PAD                           2.50    4.76   -2.26 (VIOLATED)
+u_pad_rv4/PAD                           2.50    4.76   -2.26 (VIOLATED)
+u_pad_rv5/PAD                           2.50    4.76   -2.26 (VIOLATED)
+u_pad_rv7/PAD                           2.50    4.76   -2.26 (VIOLATED)
+u_pad_st1/PAD                           2.50    4.76   -2.26 (VIOLATED)
+u_pad_zero/PAD                          2.50    4.76   -2.26 (VIOLATED)
+u_pad_st3/PAD                           2.50    4.76   -2.26 (VIOLATED)
+u_pad_st0/PAD                           2.50    4.76   -2.26 (VIOLATED)
+u_pad_st2/PAD                           2.50    4.76   -2.26 (VIOLATED)
+u_pad_ld7/PAD                           2.50    4.76   -2.26 (VIOLATED)
+u_pad_st4/PAD                           2.50    4.76   -2.26 (VIOLATED)
+
+max fanout
+
+Pin                                   Limit Fanout  Slack
+---------------------------------------------------------
+u_core/gen_drv_led[0].u_drv_led_data/OUT1     16     29    -13 (VIOLATED)
+u_core/gen_drv_led[1].u_drv_led_data/OUT1     16     29    -13 (VIOLATED)
+u_core/gen_drv_led[2].u_drv_led_data/OUT1     16     29    -13 (VIOLATED)
+u_core/gen_drv_led[3].u_drv_led_data/OUT1     16     29    -13 (VIOLATED)
+u_core/gen_drv_led[4].u_drv_led_data/OUT1     16     29    -13 (VIOLATED)
+u_core/gen_drv_led[5].u_drv_led_data/OUT1     16     29    -13 (VIOLATED)
+u_core/gen_drv_led[6].u_drv_led_data/OUT1     16     29    -13 (VIOLATED)
+u_core/gen_drv_led[7].u_drv_led_data/OUT1     16     29    -13 (VIOLATED)
+u_core/gen_drv_rv[0].u_drv_reg_valid/OUT1     16     29    -13 (VIOLATED)
+u_core/gen_drv_rv[1].u_drv_reg_valid/OUT1     16     29    -13 (VIOLATED)
+u_core/gen_drv_rv[2].u_drv_reg_valid/OUT1     16     29    -13 (VIOLATED)
+u_core/gen_drv_rv[3].u_drv_reg_valid/OUT1     16     29    -13 (VIOLATED)
+u_core/gen_drv_rv[4].u_drv_reg_valid/OUT1     16     29    -13 (VIOLATED)
+u_core/gen_drv_rv[5].u_drv_reg_valid/OUT1     16     29    -13 (VIOLATED)
+u_core/gen_drv_rv[6].u_drv_reg_valid/OUT1     16     29    -13 (VIOLATED)
+u_core/gen_drv_rv[7].u_drv_reg_valid/OUT1     16     29    -13 (VIOLATED)
+u_core/gen_drv_step[0].u_drv_step/OUT1     16     29    -13 (VIOLATED)
+u_core/gen_drv_step[1].u_drv_step/OUT1     16     29    -13 (VIOLATED)
+u_core/gen_drv_step[2].u_drv_step/OUT1     16     29    -13 (VIOLATED)
+u_core/gen_drv_step[3].u_drv_step/OUT1     16     29    -13 (VIOLATED)
+u_core/gen_drv_step[4].u_drv_step/OUT1     16     29    -13 (VIOLATED)
+u_core/u_drv_busy/OUT1                   16     29    -13 (VIOLATED)
+u_core/u_drv_carry/OUT1                  16     29    -13 (VIOLATED)
+u_core/u_drv_error/OUT1                  16     29    -13 (VIOLATED)
+u_core/u_drv_overflow/OUT1               16     29    -13 (VIOLATED)
+u_core/u_drv_zero/OUT1                   16     29    -13 (VIOLATED)
+u_pad_clk/OUT1                            4      4     -0 (VIOLATED)
+

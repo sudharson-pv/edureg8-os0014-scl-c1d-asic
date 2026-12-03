@@ -1,0 +1,30 @@
+# ==============================================================================
+# Stage 3 ECO Yosys Synthesis Script - EduReg-8 (OS0014)
+# Maps to SCL C1D 1.2 um standard cells (c1d_core_typ.lib)
+# Preserves all 26 INVR06 OPAD04 pre-inverters and eliminates bare assigns.
+# ==============================================================================
+
+read_liberty -lib /labroot/pdk_c1d_overlay/sclc1d/libs.ref/digital_c1d/lib/c1d_core_typ.lib
+
+read_verilog -I/home/echiphub/final_folder/EDUREG8_STAGE8_TAPEOUT_PREPARATION/rtl /home/echiphub/final_folder/EDUREG8_STAGE8_TAPEOUT_PREPARATION/rtl/alu_8bit.v
+read_verilog -I/home/echiphub/final_folder/EDUREG8_STAGE8_TAPEOUT_PREPARATION/rtl /home/echiphub/final_folder/EDUREG8_STAGE8_TAPEOUT_PREPARATION/rtl/display_controller.v
+read_verilog -I/home/echiphub/final_folder/EDUREG8_STAGE8_TAPEOUT_PREPARATION/rtl /home/echiphub/final_folder/EDUREG8_STAGE8_TAPEOUT_PREPARATION/rtl/input_capture.v
+read_verilog -I/home/echiphub/final_folder/EDUREG8_STAGE8_TAPEOUT_PREPARATION/rtl /home/echiphub/final_folder/EDUREG8_STAGE8_TAPEOUT_PREPARATION/rtl/instruction_decoder.v
+read_verilog -I/home/echiphub/final_folder/EDUREG8_STAGE8_TAPEOUT_PREPARATION/rtl /home/echiphub/final_folder/EDUREG8_STAGE8_TAPEOUT_PREPARATION/rtl/instruction_fsm.v
+read_verilog -I/home/echiphub/final_folder/EDUREG8_STAGE8_TAPEOUT_PREPARATION/rtl /home/echiphub/final_folder/EDUREG8_STAGE8_TAPEOUT_PREPARATION/rtl/register_file_8x8.v
+read_verilog -I/home/echiphub/final_folder/EDUREG8_STAGE8_TAPEOUT_PREPARATION/rtl /home/echiphub/final_folder/EDUREG8_STAGE8_TAPEOUT_PREPARATION/rtl/synchronizer_debounce.v
+read_verilog -I/home/echiphub/final_folder/EDUREG8_STAGE8_TAPEOUT_PREPARATION/rtl /home/echiphub/final_folder/EDUREG8_STAGE8_TAPEOUT_PREPARATION/rtl/writeback_unit.v
+read_verilog -I/home/echiphub/final_folder/EDUREG8_STAGE8_TAPEOUT_PREPARATION/rtl /home/echiphub/final_folder/EDUREG8_STAGE8_TAPEOUT_PREPARATION/rtl/edureg8_top.v
+read_verilog -I/home/echiphub/final_folder/EDUREG8_STAGE8_TAPEOUT_PREPARATION/rtl /home/echiphub/final_folder/EDUREG8_STAGE8_TAPEOUT_PREPARATION/rtl/edureg8_chip.v
+
+hierarchy -check -top edureg8_chip
+synth -top edureg8_chip -nofsm -noabc
+dfflibmap -liberty /labroot/pdk_c1d_overlay/sclc1d/libs.ref/digital_c1d/lib/c1d_core_typ.lib
+abc -liberty /labroot/pdk_c1d_overlay/sclc1d/libs.ref/digital_c1d/lib/c1d_core_typ.lib
+flatten
+opt_clean -purge
+check
+
+stat -liberty /labroot/pdk_c1d_overlay/sclc1d/libs.ref/digital_c1d/lib/c1d_core_typ.lib
+
+write_verilog -noattr -noexpr /home/echiphub/final_folder/EDUREG8_STAGE8_TAPEOUT_PREPARATION/synthesis/edureg8_chip_eco_syn.v

@@ -1,0 +1,2475 @@
+
+ /----------------------------------------------------------------------------\
+ |                                                                            |
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |                                                                            |
+ |  Copyright (C) 2012 - 2019  Clifford Wolf <clifford@clifford.at>           |
+ |                                                                            |
+ |  Permission to use, copy, modify, and/or distribute this software for any  |
+ |  purpose with or without fee is hereby granted, provided that the above    |
+ |  copyright notice and this permission notice appear in all copies.         |
+ |                                                                            |
+ |  THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES  |
+ |  WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF          |
+ |  MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR   |
+ |  ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES    |
+ |  WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN     |
+ |  ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF   |
+ |  OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.            |
+ |                                                                            |
+ \----------------------------------------------------------------------------/
+
+ Yosys 0.9 (git sha1 1979e0b, gcc 13.3.0-6ubuntu2~24.04.1 -fPIC -Os)
+
+
+-- Executing script file `/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/scripts/00_synth.ys' --
+
+1. Executing Liberty frontend.
+Imported 63 cell types from liberty file.
+
+2. Executing Verilog-2005 frontend: /home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/alu_8bit.v
+Parsing Verilog input from `/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/alu_8bit.v' to AST representation.
+Generating RTLIL representation for module `\alu_8bit'.
+Successfully finished Verilog frontend.
+
+3. Executing Verilog-2005 frontend: /home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/display_controller.v
+Parsing Verilog input from `/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/display_controller.v' to AST representation.
+Generating RTLIL representation for module `\display_controller'.
+Successfully finished Verilog frontend.
+
+4. Executing Verilog-2005 frontend: /home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/input_capture.v
+Parsing Verilog input from `/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/input_capture.v' to AST representation.
+Generating RTLIL representation for module `\input_capture'.
+Successfully finished Verilog frontend.
+
+5. Executing Verilog-2005 frontend: /home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/instruction_decoder.v
+Parsing Verilog input from `/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/instruction_decoder.v' to AST representation.
+Generating RTLIL representation for module `\instruction_decoder'.
+Successfully finished Verilog frontend.
+
+6. Executing Verilog-2005 frontend: /home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/instruction_fsm.v
+Parsing Verilog input from `/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/instruction_fsm.v' to AST representation.
+Generating RTLIL representation for module `\instruction_fsm'.
+Successfully finished Verilog frontend.
+
+7. Executing Verilog-2005 frontend: /home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/register_file_8x8.v
+Parsing Verilog input from `/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/register_file_8x8.v' to AST representation.
+Generating RTLIL representation for module `\register_file_8x8'.
+Warning: Replacing memory \registers with list of registers. See /home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/register_file_8x8.v:39
+Successfully finished Verilog frontend.
+
+8. Executing Verilog-2005 frontend: /home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/synchronizer_debounce.v
+Parsing Verilog input from `/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/synchronizer_debounce.v' to AST representation.
+Generating RTLIL representation for module `\synchronizer_debounce'.
+Successfully finished Verilog frontend.
+
+9. Executing Verilog-2005 frontend: /home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/writeback_unit.v
+Parsing Verilog input from `/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/writeback_unit.v' to AST representation.
+Generating RTLIL representation for module `\writeback_unit'.
+Successfully finished Verilog frontend.
+
+10. Executing Verilog-2005 frontend: /home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/edureg8_top.v
+Parsing Verilog input from `/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/edureg8_top.v' to AST representation.
+Generating RTLIL representation for module `\edureg8_top'.
+Successfully finished Verilog frontend.
+
+11. Executing Verilog-2005 frontend: /home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/edureg8_chip.v
+Parsing Verilog input from `/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/edureg8_chip.v' to AST representation.
+Generating RTLIL representation for module `\edureg8_chip'.
+Successfully finished Verilog frontend.
+
+12. Executing HIERARCHY pass (managing design hierarchy).
+
+12.1. Analyzing design hierarchy..
+Top module:  \edureg8_chip
+Used module:     \edureg8_top
+Used module:         \display_controller
+Used module:         \writeback_unit
+Used module:         \alu_8bit
+Used module:         \register_file_8x8
+Used module:         \instruction_fsm
+Used module:         \instruction_decoder
+Used module:         \synchronizer_debounce
+
+12.2. Executing AST frontend in derive mode using pre-parsed AST for module `\display_controller'.
+Parameter \BLINK_CYCLES = 250000
+Generating RTLIL representation for module `$paramod\display_controller\BLINK_CYCLES=250000'.
+
+12.3. Executing AST frontend in derive mode using pre-parsed AST for module `\synchronizer_debounce'.
+Parameter \DEBOUNCE_CYCLES = 20000
+Generating RTLIL representation for module `$paramod\synchronizer_debounce\DEBOUNCE_CYCLES=20000'.
+
+12.4. Executing AST frontend in derive mode using pre-parsed AST for module `\edureg8_top'.
+Parameter \DEBOUNCE_CYCLES = 20000
+Parameter \BLINK_CYCLES = 250000
+Generating RTLIL representation for module `$paramod\edureg8_top\DEBOUNCE_CYCLES=20000\BLINK_CYCLES=250000'.
+
+12.5. Analyzing design hierarchy..
+Top module:  \edureg8_chip
+Used module:     $paramod\edureg8_top\DEBOUNCE_CYCLES=20000\BLINK_CYCLES=250000
+Used module:         \display_controller
+Used module:         \writeback_unit
+Used module:         \alu_8bit
+Used module:         \register_file_8x8
+Used module:         \instruction_fsm
+Used module:         \instruction_decoder
+Used module:         \synchronizer_debounce
+
+12.6. Executing AST frontend in derive mode using pre-parsed AST for module `\display_controller'.
+Parameter \BLINK_CYCLES = 250000
+Found cached RTLIL representation for module `$paramod\display_controller\BLINK_CYCLES=250000'.
+
+12.7. Executing AST frontend in derive mode using pre-parsed AST for module `\synchronizer_debounce'.
+Parameter \DEBOUNCE_CYCLES = 20000
+Found cached RTLIL representation for module `$paramod\synchronizer_debounce\DEBOUNCE_CYCLES=20000'.
+
+12.8. Analyzing design hierarchy..
+Top module:  \edureg8_chip
+Used module:     $paramod\edureg8_top\DEBOUNCE_CYCLES=20000\BLINK_CYCLES=250000
+Used module:         $paramod\display_controller\BLINK_CYCLES=250000
+Used module:         \writeback_unit
+Used module:         \alu_8bit
+Used module:         \register_file_8x8
+Used module:         \instruction_fsm
+Used module:         \instruction_decoder
+Used module:         $paramod\synchronizer_debounce\DEBOUNCE_CYCLES=20000
+
+12.9. Analyzing design hierarchy..
+Top module:  \edureg8_chip
+Used module:     $paramod\edureg8_top\DEBOUNCE_CYCLES=20000\BLINK_CYCLES=250000
+Used module:         $paramod\display_controller\BLINK_CYCLES=250000
+Used module:         \writeback_unit
+Used module:         \alu_8bit
+Used module:         \register_file_8x8
+Used module:         \instruction_fsm
+Used module:         \instruction_decoder
+Used module:         $paramod\synchronizer_debounce\DEBOUNCE_CYCLES=20000
+Removing unused module `\edureg8_top'.
+Removing unused module `\synchronizer_debounce'.
+Removing unused module `\input_capture'.
+Removing unused module `\display_controller'.
+Removed 4 unused modules.
+
+13. Executing SYNTH pass.
+
+13.1. Executing HIERARCHY pass (managing design hierarchy).
+
+13.1.1. Analyzing design hierarchy..
+Top module:  \edureg8_chip
+Used module:     $paramod\edureg8_top\DEBOUNCE_CYCLES=20000\BLINK_CYCLES=250000
+Used module:         $paramod\display_controller\BLINK_CYCLES=250000
+Used module:         \writeback_unit
+Used module:         \alu_8bit
+Used module:         \register_file_8x8
+Used module:         \instruction_fsm
+Used module:         \instruction_decoder
+Used module:         $paramod\synchronizer_debounce\DEBOUNCE_CYCLES=20000
+
+13.1.2. Analyzing design hierarchy..
+Top module:  \edureg8_chip
+Used module:     $paramod\edureg8_top\DEBOUNCE_CYCLES=20000\BLINK_CYCLES=250000
+Used module:         $paramod\display_controller\BLINK_CYCLES=250000
+Used module:         \writeback_unit
+Used module:         \alu_8bit
+Used module:         \register_file_8x8
+Used module:         \instruction_fsm
+Used module:         \instruction_decoder
+Used module:         $paramod\synchronizer_debounce\DEBOUNCE_CYCLES=20000
+Removed 0 unused modules.
+
+13.2. Executing PROC pass (convert processes to netlists).
+
+13.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+13.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 1 switch rules as full_case in process $proc$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/writeback_unit.v:49$105 in module writeback_unit.
+Marked 1 switch rules as full_case in process $proc$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/synchronizer_debounce.v:61$130 in module $paramod\synchronizer_debounce\DEBOUNCE_CYCLES=20000.
+Marked 3 switch rules as full_case in process $proc$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/synchronizer_debounce.v:42$125 in module $paramod\synchronizer_debounce\DEBOUNCE_CYCLES=20000.
+Marked 1 switch rules as full_case in process $proc$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/synchronizer_debounce.v:26$123 in module $paramod\synchronizer_debounce\DEBOUNCE_CYCLES=20000.
+Removed 1 dead cases from process $proc$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/register_file_8x8.v:10$83 in module register_file_8x8.
+Marked 1 switch rules as full_case in process $proc$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/register_file_8x8.v:10$83 in module register_file_8x8.
+Removed 1 dead cases from process $proc$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/register_file_8x8.v:10$80 in module register_file_8x8.
+Marked 1 switch rules as full_case in process $proc$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/register_file_8x8.v:10$80 in module register_file_8x8.
+Marked 4 switch rules as full_case in process $proc$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/register_file_8x8.v:36$72 in module register_file_8x8.
+Marked 3 switch rules as full_case in process $proc$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/instruction_fsm.v:217$59 in module instruction_fsm.
+Marked 1 switch rules as full_case in process $proc$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/instruction_fsm.v:193$54 in module instruction_fsm.
+Marked 16 switch rules as full_case in process $proc$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/instruction_fsm.v:89$33 in module instruction_fsm.
+Removed 1 dead cases from process $proc$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/instruction_fsm.v:66$32 in module instruction_fsm.
+Marked 1 switch rules as full_case in process $proc$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/instruction_fsm.v:66$32 in module instruction_fsm.
+Marked 1 switch rules as full_case in process $proc$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/instruction_fsm.v:56$30 in module instruction_fsm.
+Removed 1 dead cases from process $proc$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/instruction_decoder.v:40$29 in module instruction_decoder.
+Marked 1 switch rules as full_case in process $proc$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/instruction_decoder.v:40$29 in module instruction_decoder.
+Marked 10 switch rules as full_case in process $proc$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/display_controller.v:46$122 in module $paramod\display_controller\BLINK_CYCLES=250000.
+Marked 2 switch rules as full_case in process $proc$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/display_controller.v:27$117 in module $paramod\display_controller\BLINK_CYCLES=250000.
+Removed 1 dead cases from process $proc$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/alu_8bit.v:57$9 in module alu_8bit.
+Marked 1 switch rules as full_case in process $proc$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/alu_8bit.v:57$9 in module alu_8bit.
+Marked 1 switch rules as full_case in process $proc$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/alu_8bit.v:27$1 in module alu_8bit.
+Removed a total of 5 dead cases.
+
+13.2.3. Executing PROC_INIT pass (extract init attributes).
+
+13.2.4. Executing PROC_ARST pass (detect async resets in processes).
+Found async reset \rst_n in `\writeback_unit.$proc$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/writeback_unit.v:49$105'.
+Found async reset \rst_n in `$paramod\synchronizer_debounce\DEBOUNCE_CYCLES=20000.$proc$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/synchronizer_debounce.v:61$130'.
+Found async reset \rst_n in `$paramod\synchronizer_debounce\DEBOUNCE_CYCLES=20000.$proc$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/synchronizer_debounce.v:42$125'.
+Found async reset \rst_n in `$paramod\synchronizer_debounce\DEBOUNCE_CYCLES=20000.$proc$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/synchronizer_debounce.v:26$123'.
+Found async reset \rst_n in `\register_file_8x8.$proc$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/register_file_8x8.v:36$72'.
+Found async reset \rst_n in `\instruction_fsm.$proc$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/instruction_fsm.v:193$54'.
+Found async reset \rst_n in `\instruction_fsm.$proc$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/instruction_fsm.v:56$30'.
+Found async reset \rst_n in `$paramod\display_controller\BLINK_CYCLES=250000.$proc$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/display_controller.v:27$117'.
+
+13.2.5. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\writeback_unit.$proc$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/writeback_unit.v:49$105'.
+     1/4: $0\flag_overflow[0:0]
+     2/4: $0\flag_carry[0:0]
+     3/4: $0\flag_zero[0:0]
+     4/4: $0\led_data[7:0]
+Creating decoders for process `\writeback_unit.$proc$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/writeback_unit.v:41$97'.
+     1/3: $0\rf_wdata[7:0]
+     2/3: $0\rf_wen[0:0]
+     3/3: $0\rf_waddr[2:0]
+Creating decoders for process `$paramod\synchronizer_debounce\DEBOUNCE_CYCLES=20000.$proc$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/synchronizer_debounce.v:61$130'.
+     1/1: $0\btn_state_dly[0:0]
+Creating decoders for process `$paramod\synchronizer_debounce\DEBOUNCE_CYCLES=20000.$proc$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/synchronizer_debounce.v:42$125'.
+     1/2: $0\btn_state[0:0]
+     2/2: $0\debounce_count[14:0]
+Creating decoders for process `$paramod\synchronizer_debounce\DEBOUNCE_CYCLES=20000.$proc$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/synchronizer_debounce.v:26$123'.
+     1/2: $0\sync_1[0:0]
+     2/2: $0\sync_0[0:0]
+Creating decoders for process `\register_file_8x8.$proc$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/register_file_8x8.v:10$83'.
+     1/2: $1$mem2reg_rd$\registers$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/register_file_8x8.v:32$70_DATA[7:0]$85
+     2/2: $0$mem2reg_rd$\registers$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/register_file_8x8.v:32$70_DATA[7:0]$84
+Creating decoders for process `\register_file_8x8.$proc$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/register_file_8x8.v:10$80'.
+     1/2: $1$mem2reg_rd$\registers$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/register_file_8x8.v:31$69_DATA[7:0]$82
+     2/2: $0$mem2reg_rd$\registers$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/register_file_8x8.v:31$69_DATA[7:0]$81
+Creating decoders for process `\register_file_8x8.$proc$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/register_file_8x8.v:36$72'.
+     1/24: $0\reg_valid[7:0] [7]
+     2/24: $0\reg_valid[7:0] [6]
+     3/24: $0\reg_valid[7:0] [5]
+     4/24: $0\reg_valid[7:0] [4]
+     5/24: $0\reg_valid[7:0] [3]
+     6/24: $0\reg_valid[7:0] [2]
+     7/24: $0\reg_valid[7:0] [1]
+     8/24: $0\reg_valid[7:0] [0]
+     9/24: $2$mem2reg_wr$\registers$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/register_file_8x8.v:43$71_DATA[7:0]$79
+    10/24: $1$mem2reg_wr$\registers$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/register_file_8x8.v:43$71_DATA[7:0]$77
+    11/24: $1$mem2reg_wr$\registers$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/register_file_8x8.v:43$71_ADDR[2:0]$76
+    12/24: $1\i[31:0]
+    13/24: $0$mem2reg_wr$\registers$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/register_file_8x8.v:43$71_DATA[7:0]$74
+    14/24: $0$mem2reg_wr$\registers$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/register_file_8x8.v:43$71_ADDR[2:0]$73
+    15/24: $0\i[31:0]
+    16/24: $0\registers[7][7:0]
+    17/24: $0\registers[6][7:0]
+    18/24: $0\registers[5][7:0]
+    19/24: $0\registers[4][7:0]
+    20/24: $0\registers[3][7:0]
+    21/24: $0\registers[2][7:0]
+    22/24: $0\registers[1][7:0]
+    23/24: $0\registers[0][7:0]
+    24/24: $2$mem2reg_wr$\registers$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/register_file_8x8.v:43$71_ADDR[2:0]$78
+Creating decoders for process `\instruction_fsm.$proc$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/instruction_fsm.v:217$59'.
+     1/8: $3\step_done[4:0]
+     2/8: $2\step_done[4:0]
+     3/8: $1\step_done[4:0]
+     4/8: $1\step_active[4:0]
+     5/8: $1\current_step_id[2:0]
+     6/8: $0\current_step_id[2:0]
+     7/8: $0\step_done[4:0]
+     8/8: $0\step_active[4:0]
+Creating decoders for process `\instruction_fsm.$proc$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/instruction_fsm.v:193$54'.
+     1/6: $0\imm_hi_reg[3:0]
+     2/6: $0\dest_reg[2:0]
+     3/6: $0\immediate_reg[7:0]
+     4/6: $0\src_b_reg[2:0]
+     5/6: $0\src_a_reg[2:0]
+     6/6: $0\opcode_reg[3:0]
+Creating decoders for process `\instruction_fsm.$proc$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/instruction_fsm.v:89$33'.
+     1/17: $16\next_state[3:0]
+     2/17: $15\next_state[3:0]
+     3/17: $14\next_state[3:0]
+     4/17: $13\next_state[3:0]
+     5/17: $12\next_state[3:0]
+     6/17: $11\next_state[3:0]
+     7/17: $10\next_state[3:0]
+     8/17: $9\next_state[3:0]
+     9/17: $8\next_state[3:0]
+    10/17: $7\next_state[3:0]
+    11/17: $6\next_state[3:0]
+    12/17: $5\next_state[3:0]
+    13/17: $4\next_state[3:0]
+    14/17: $3\next_state[3:0]
+    15/17: $2\next_state[3:0]
+    16/17: $1\next_state[3:0]
+    17/17: $0\next_state[3:0]
+Creating decoders for process `\instruction_fsm.$proc$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/instruction_fsm.v:66$32'.
+     1/2: $1\opcode_next_state[3:0]
+     2/2: $0\opcode_next_state[3:0]
+Creating decoders for process `\instruction_fsm.$proc$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/instruction_fsm.v:56$30'.
+     1/1: $0\state[3:0]
+Creating decoders for process `\instruction_decoder.$proc$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/instruction_decoder.v:40$29'.
+     1/18: $1\is_nop[0:0]
+     2/18: $1\is_clr[0:0]
+     3/18: $1\needs_immediate[0:0]
+     4/18: $1\needs_dest[0:0]
+     5/18: $1\needs_src_b[0:0]
+     6/18: $1\needs_src_a[0:0]
+     7/18: $1\is_read[0:0]
+     8/18: $1\is_cmp[0:0]
+     9/18: $1\reg_write_en[0:0]
+    10/18: $0\is_clr[0:0]
+    11/18: $0\needs_immediate[0:0]
+    12/18: $0\needs_dest[0:0]
+    13/18: $0\needs_src_b[0:0]
+    14/18: $0\needs_src_a[0:0]
+    15/18: $0\is_read[0:0]
+    16/18: $0\is_nop[0:0]
+    17/18: $0\is_cmp[0:0]
+    18/18: $0\reg_write_en[0:0]
+Creating decoders for process `$paramod\display_controller\BLINK_CYCLES=250000.$proc$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/display_controller.v:46$122'.
+     1/16: $10\step_leds[4:4]
+     2/16: $9\step_leds[4:4]
+     3/16: $8\step_leds[3:3]
+     4/16: $7\step_leds[3:3]
+     5/16: $6\step_leds[2:2]
+     6/16: $5\step_leds[2:2]
+     7/16: $4\step_leds[1:1]
+     8/16: $3\step_leds[1:1]
+     9/16: $2\step_leds[0:0]
+    10/16: $1\step_leds[0:0]
+    11/16: $0\i[31:0]
+    12/16: $0\step_leds[4:0] [4]
+    13/16: $0\step_leds[4:0] [3]
+    14/16: $0\step_leds[4:0] [2]
+    15/16: $0\step_leds[4:0] [1]
+    16/16: $0\step_leds[4:0] [0]
+Creating decoders for process `$paramod\display_controller\BLINK_CYCLES=250000.$proc$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/display_controller.v:27$117'.
+     1/2: $0\blink_state[0:0]
+     2/2: $0\blink_counter[17:0]
+Creating decoders for process `\alu_8bit.$proc$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/alu_8bit.v:57$9'.
+     1/7: $1\overflow[0:0]
+     2/7: $1\carry[0:0]
+     3/7: $1\result[7:0]
+     4/7: $0\zero[0:0]
+     5/7: $0\result[7:0]
+     6/7: $0\overflow[0:0]
+     7/7: $0\carry[0:0]
+Creating decoders for process `\alu_8bit.$proc$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/alu_8bit.v:27$1'.
+     1/4: $1\alu_sub[0:0]
+     2/4: $1\alu_b_in[7:0]
+     3/4: $0\alu_sub[0:0]
+     4/4: $0\alu_b_in[7:0]
+
+13.2.6. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\writeback_unit.\rf_waddr' from process `\writeback_unit.$proc$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/writeback_unit.v:41$97'.
+No latch inferred for signal `\writeback_unit.\rf_wdata' from process `\writeback_unit.$proc$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/writeback_unit.v:41$97'.
+No latch inferred for signal `\writeback_unit.\rf_wen' from process `\writeback_unit.$proc$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/writeback_unit.v:41$97'.
+No latch inferred for signal `\register_file_8x8.$mem2reg_rd$\registers$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/register_file_8x8.v:32$70_DATA' from process `\register_file_8x8.$proc$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/register_file_8x8.v:10$83'.
+No latch inferred for signal `\register_file_8x8.$mem2reg_rd$\registers$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/register_file_8x8.v:31$69_DATA' from process `\register_file_8x8.$proc$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/register_file_8x8.v:10$80'.
+No latch inferred for signal `\instruction_fsm.\step_active' from process `\instruction_fsm.$proc$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/instruction_fsm.v:217$59'.
+No latch inferred for signal `\instruction_fsm.\step_done' from process `\instruction_fsm.$proc$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/instruction_fsm.v:217$59'.
+No latch inferred for signal `\instruction_fsm.\current_step_id' from process `\instruction_fsm.$proc$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/instruction_fsm.v:217$59'.
+No latch inferred for signal `\instruction_fsm.\next_state' from process `\instruction_fsm.$proc$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/instruction_fsm.v:89$33'.
+No latch inferred for signal `\instruction_fsm.\opcode_next_state' from process `\instruction_fsm.$proc$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/instruction_fsm.v:66$32'.
+No latch inferred for signal `\instruction_decoder.\reg_write_en' from process `\instruction_decoder.$proc$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/instruction_decoder.v:40$29'.
+No latch inferred for signal `\instruction_decoder.\is_cmp' from process `\instruction_decoder.$proc$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/instruction_decoder.v:40$29'.
+No latch inferred for signal `\instruction_decoder.\is_nop' from process `\instruction_decoder.$proc$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/instruction_decoder.v:40$29'.
+No latch inferred for signal `\instruction_decoder.\is_read' from process `\instruction_decoder.$proc$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/instruction_decoder.v:40$29'.
+No latch inferred for signal `\instruction_decoder.\needs_src_a' from process `\instruction_decoder.$proc$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/instruction_decoder.v:40$29'.
+No latch inferred for signal `\instruction_decoder.\needs_src_b' from process `\instruction_decoder.$proc$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/instruction_decoder.v:40$29'.
+No latch inferred for signal `\instruction_decoder.\needs_dest' from process `\instruction_decoder.$proc$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/instruction_decoder.v:40$29'.
+No latch inferred for signal `\instruction_decoder.\needs_immediate' from process `\instruction_decoder.$proc$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/instruction_decoder.v:40$29'.
+No latch inferred for signal `\instruction_decoder.\is_clr' from process `\instruction_decoder.$proc$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/instruction_decoder.v:40$29'.
+No latch inferred for signal `$paramod\display_controller\BLINK_CYCLES=250000.\i' from process `$paramod\display_controller\BLINK_CYCLES=250000.$proc$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/display_controller.v:46$122'.
+No latch inferred for signal `$paramod\display_controller\BLINK_CYCLES=250000.\step_leds' from process `$paramod\display_controller\BLINK_CYCLES=250000.$proc$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/display_controller.v:46$122'.
+No latch inferred for signal `\alu_8bit.\carry' from process `\alu_8bit.$proc$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/alu_8bit.v:57$9'.
+No latch inferred for signal `\alu_8bit.\overflow' from process `\alu_8bit.$proc$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/alu_8bit.v:57$9'.
+No latch inferred for signal `\alu_8bit.\result' from process `\alu_8bit.$proc$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/alu_8bit.v:57$9'.
+No latch inferred for signal `\alu_8bit.\zero' from process `\alu_8bit.$proc$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/alu_8bit.v:57$9'.
+No latch inferred for signal `\alu_8bit.\alu_b_in' from process `\alu_8bit.$proc$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/alu_8bit.v:27$1'.
+No latch inferred for signal `\alu_8bit.\alu_sub' from process `\alu_8bit.$proc$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/alu_8bit.v:27$1'.
+
+13.2.7. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\writeback_unit.\led_data' using process `\writeback_unit.$proc$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/writeback_unit.v:49$105'.
+  created $adff cell `$procdff$781' with positive edge clock and negative level reset.
+Creating register for signal `\writeback_unit.\flag_zero' using process `\writeback_unit.$proc$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/writeback_unit.v:49$105'.
+  created $adff cell `$procdff$782' with positive edge clock and negative level reset.
+Creating register for signal `\writeback_unit.\flag_carry' using process `\writeback_unit.$proc$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/writeback_unit.v:49$105'.
+  created $adff cell `$procdff$783' with positive edge clock and negative level reset.
+Creating register for signal `\writeback_unit.\flag_overflow' using process `\writeback_unit.$proc$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/writeback_unit.v:49$105'.
+  created $adff cell `$procdff$784' with positive edge clock and negative level reset.
+Creating register for signal `$paramod\synchronizer_debounce\DEBOUNCE_CYCLES=20000.\btn_state_dly' using process `$paramod\synchronizer_debounce\DEBOUNCE_CYCLES=20000.$proc$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/synchronizer_debounce.v:61$130'.
+  created $adff cell `$procdff$785' with positive edge clock and negative level reset.
+Creating register for signal `$paramod\synchronizer_debounce\DEBOUNCE_CYCLES=20000.\debounce_count' using process `$paramod\synchronizer_debounce\DEBOUNCE_CYCLES=20000.$proc$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/synchronizer_debounce.v:42$125'.
+  created $adff cell `$procdff$786' with positive edge clock and negative level reset.
+Creating register for signal `$paramod\synchronizer_debounce\DEBOUNCE_CYCLES=20000.\btn_state' using process `$paramod\synchronizer_debounce\DEBOUNCE_CYCLES=20000.$proc$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/synchronizer_debounce.v:42$125'.
+  created $adff cell `$procdff$787' with positive edge clock and negative level reset.
+Creating register for signal `$paramod\synchronizer_debounce\DEBOUNCE_CYCLES=20000.\sync_0' using process `$paramod\synchronizer_debounce\DEBOUNCE_CYCLES=20000.$proc$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/synchronizer_debounce.v:26$123'.
+  created $adff cell `$procdff$788' with positive edge clock and negative level reset.
+Creating register for signal `$paramod\synchronizer_debounce\DEBOUNCE_CYCLES=20000.\sync_1' using process `$paramod\synchronizer_debounce\DEBOUNCE_CYCLES=20000.$proc$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/synchronizer_debounce.v:26$123'.
+  created $adff cell `$procdff$789' with positive edge clock and negative level reset.
+Creating register for signal `\register_file_8x8.\i' using process `\register_file_8x8.$proc$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/register_file_8x8.v:36$72'.
+  created $adff cell `$procdff$790' with positive edge clock and negative level reset.
+Creating register for signal `\register_file_8x8.\reg_valid' using process `\register_file_8x8.$proc$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/register_file_8x8.v:36$72'.
+  created $adff cell `$procdff$791' with positive edge clock and negative level reset.
+Creating register for signal `\register_file_8x8.\registers[0]' using process `\register_file_8x8.$proc$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/register_file_8x8.v:36$72'.
+  created $adff cell `$procdff$792' with positive edge clock and negative level reset.
+Creating register for signal `\register_file_8x8.\registers[1]' using process `\register_file_8x8.$proc$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/register_file_8x8.v:36$72'.
+  created $adff cell `$procdff$793' with positive edge clock and negative level reset.
+Creating register for signal `\register_file_8x8.\registers[2]' using process `\register_file_8x8.$proc$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/register_file_8x8.v:36$72'.
+  created $adff cell `$procdff$794' with positive edge clock and negative level reset.
+Creating register for signal `\register_file_8x8.\registers[3]' using process `\register_file_8x8.$proc$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/register_file_8x8.v:36$72'.
+  created $adff cell `$procdff$795' with positive edge clock and negative level reset.
+Creating register for signal `\register_file_8x8.\registers[4]' using process `\register_file_8x8.$proc$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/register_file_8x8.v:36$72'.
+  created $adff cell `$procdff$796' with positive edge clock and negative level reset.
+Creating register for signal `\register_file_8x8.\registers[5]' using process `\register_file_8x8.$proc$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/register_file_8x8.v:36$72'.
+  created $adff cell `$procdff$797' with positive edge clock and negative level reset.
+Creating register for signal `\register_file_8x8.\registers[6]' using process `\register_file_8x8.$proc$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/register_file_8x8.v:36$72'.
+  created $adff cell `$procdff$798' with positive edge clock and negative level reset.
+Creating register for signal `\register_file_8x8.\registers[7]' using process `\register_file_8x8.$proc$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/register_file_8x8.v:36$72'.
+  created $adff cell `$procdff$799' with positive edge clock and negative level reset.
+Creating register for signal `\register_file_8x8.$mem2reg_wr$\registers$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/register_file_8x8.v:43$71_ADDR' using process `\register_file_8x8.$proc$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/register_file_8x8.v:36$72'.
+  created $adff cell `$procdff$800' with positive edge clock and negative level reset.
+Creating register for signal `\register_file_8x8.$mem2reg_wr$\registers$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/register_file_8x8.v:43$71_DATA' using process `\register_file_8x8.$proc$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/register_file_8x8.v:36$72'.
+  created $adff cell `$procdff$801' with positive edge clock and negative level reset.
+Creating register for signal `\instruction_fsm.\opcode_reg' using process `\instruction_fsm.$proc$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/instruction_fsm.v:193$54'.
+  created $adff cell `$procdff$802' with positive edge clock and negative level reset.
+Creating register for signal `\instruction_fsm.\src_a_reg' using process `\instruction_fsm.$proc$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/instruction_fsm.v:193$54'.
+  created $adff cell `$procdff$803' with positive edge clock and negative level reset.
+Creating register for signal `\instruction_fsm.\src_b_reg' using process `\instruction_fsm.$proc$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/instruction_fsm.v:193$54'.
+  created $adff cell `$procdff$804' with positive edge clock and negative level reset.
+Creating register for signal `\instruction_fsm.\immediate_reg' using process `\instruction_fsm.$proc$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/instruction_fsm.v:193$54'.
+  created $adff cell `$procdff$805' with positive edge clock and negative level reset.
+Creating register for signal `\instruction_fsm.\dest_reg' using process `\instruction_fsm.$proc$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/instruction_fsm.v:193$54'.
+  created $adff cell `$procdff$806' with positive edge clock and negative level reset.
+Creating register for signal `\instruction_fsm.\imm_hi_reg' using process `\instruction_fsm.$proc$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/instruction_fsm.v:193$54'.
+  created $adff cell `$procdff$807' with positive edge clock and negative level reset.
+Creating register for signal `\instruction_fsm.\state' using process `\instruction_fsm.$proc$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/instruction_fsm.v:56$30'.
+  created $adff cell `$procdff$808' with positive edge clock and negative level reset.
+Creating register for signal `$paramod\display_controller\BLINK_CYCLES=250000.\blink_counter' using process `$paramod\display_controller\BLINK_CYCLES=250000.$proc$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/display_controller.v:27$117'.
+  created $adff cell `$procdff$809' with positive edge clock and negative level reset.
+Creating register for signal `$paramod\display_controller\BLINK_CYCLES=250000.\blink_state' using process `$paramod\display_controller\BLINK_CYCLES=250000.$proc$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/display_controller.v:27$117'.
+  created $adff cell `$procdff$810' with positive edge clock and negative level reset.
+
+13.2.8. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 1 empty switch in `\writeback_unit.$proc$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/writeback_unit.v:49$105'.
+Removing empty process `writeback_unit.$proc$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/writeback_unit.v:49$105'.
+Removing empty process `writeback_unit.$proc$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/writeback_unit.v:41$97'.
+Removing empty process `$paramod\synchronizer_debounce\DEBOUNCE_CYCLES=20000.$proc$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/synchronizer_debounce.v:61$130'.
+Found and cleaned up 2 empty switches in `$paramod\synchronizer_debounce\DEBOUNCE_CYCLES=20000.$proc$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/synchronizer_debounce.v:42$125'.
+Removing empty process `$paramod\synchronizer_debounce\DEBOUNCE_CYCLES=20000.$proc$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/synchronizer_debounce.v:42$125'.
+Removing empty process `$paramod\synchronizer_debounce\DEBOUNCE_CYCLES=20000.$proc$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/synchronizer_debounce.v:26$123'.
+Found and cleaned up 1 empty switch in `\register_file_8x8.$proc$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/register_file_8x8.v:10$83'.
+Removing empty process `register_file_8x8.$proc$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/register_file_8x8.v:10$83'.
+Found and cleaned up 1 empty switch in `\register_file_8x8.$proc$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/register_file_8x8.v:10$80'.
+Removing empty process `register_file_8x8.$proc$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/register_file_8x8.v:10$80'.
+Found and cleaned up 3 empty switches in `\register_file_8x8.$proc$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/register_file_8x8.v:36$72'.
+Removing empty process `register_file_8x8.$proc$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/register_file_8x8.v:36$72'.
+Found and cleaned up 3 empty switches in `\instruction_fsm.$proc$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/instruction_fsm.v:217$59'.
+Removing empty process `instruction_fsm.$proc$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/instruction_fsm.v:217$59'.
+Found and cleaned up 6 empty switches in `\instruction_fsm.$proc$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/instruction_fsm.v:193$54'.
+Removing empty process `instruction_fsm.$proc$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/instruction_fsm.v:193$54'.
+Found and cleaned up 16 empty switches in `\instruction_fsm.$proc$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/instruction_fsm.v:89$33'.
+Removing empty process `instruction_fsm.$proc$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/instruction_fsm.v:89$33'.
+Found and cleaned up 1 empty switch in `\instruction_fsm.$proc$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/instruction_fsm.v:66$32'.
+Removing empty process `instruction_fsm.$proc$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/instruction_fsm.v:66$32'.
+Removing empty process `instruction_fsm.$proc$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/instruction_fsm.v:56$30'.
+Found and cleaned up 1 empty switch in `\instruction_decoder.$proc$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/instruction_decoder.v:40$29'.
+Removing empty process `instruction_decoder.$proc$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/instruction_decoder.v:40$29'.
+Found and cleaned up 10 empty switches in `$paramod\display_controller\BLINK_CYCLES=250000.$proc$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/display_controller.v:46$122'.
+Removing empty process `$paramod\display_controller\BLINK_CYCLES=250000.$proc$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/display_controller.v:46$122'.
+Found and cleaned up 1 empty switch in `$paramod\display_controller\BLINK_CYCLES=250000.$proc$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/display_controller.v:27$117'.
+Removing empty process `$paramod\display_controller\BLINK_CYCLES=250000.$proc$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/display_controller.v:27$117'.
+Found and cleaned up 1 empty switch in `\alu_8bit.$proc$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/alu_8bit.v:57$9'.
+Removing empty process `alu_8bit.$proc$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/alu_8bit.v:57$9'.
+Found and cleaned up 1 empty switch in `\alu_8bit.$proc$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/alu_8bit.v:27$1'.
+Removing empty process `alu_8bit.$proc$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/alu_8bit.v:27$1'.
+Cleaned up 48 empty switches.
+
+13.3. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\edureg8_top\DEBOUNCE_CYCLES=20000\BLINK_CYCLES=250000.
+Optimizing module writeback_unit.
+Optimizing module $paramod\synchronizer_debounce\DEBOUNCE_CYCLES=20000.
+Optimizing module register_file_8x8.
+<suppressed ~4 debug messages>
+Optimizing module instruction_fsm.
+<suppressed ~4 debug messages>
+Optimizing module instruction_decoder.
+<suppressed ~9 debug messages>
+Optimizing module $paramod\display_controller\BLINK_CYCLES=250000.
+Optimizing module edureg8_chip.
+Optimizing module alu_8bit.
+<suppressed ~4 debug messages>
+
+13.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod\edureg8_top\DEBOUNCE_CYCLES=20000\BLINK_CYCLES=250000..
+Finding unused cells or wires in module \writeback_unit..
+Finding unused cells or wires in module $paramod\synchronizer_debounce\DEBOUNCE_CYCLES=20000..
+Finding unused cells or wires in module \register_file_8x8..
+Finding unused cells or wires in module \instruction_fsm..
+Finding unused cells or wires in module \instruction_decoder..
+Finding unused cells or wires in module $paramod\display_controller\BLINK_CYCLES=250000..
+Finding unused cells or wires in module \edureg8_chip..
+Finding unused cells or wires in module \alu_8bit..
+Removed 13 unused cells and 255 unused wires.
+<suppressed ~22 debug messages>
+
+13.5. Executing CHECK pass (checking for obvious problems).
+checking module $paramod\display_controller\BLINK_CYCLES=250000..
+checking module $paramod\edureg8_top\DEBOUNCE_CYCLES=20000\BLINK_CYCLES=250000..
+checking module $paramod\synchronizer_debounce\DEBOUNCE_CYCLES=20000..
+checking module alu_8bit..
+checking module edureg8_chip..
+checking module instruction_decoder..
+checking module instruction_fsm..
+checking module register_file_8x8..
+checking module writeback_unit..
+found and reported 0 problems.
+
+13.6. Executing OPT pass (performing simple optimizations).
+
+13.6.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\display_controller\BLINK_CYCLES=250000.
+Optimizing module $paramod\edureg8_top\DEBOUNCE_CYCLES=20000\BLINK_CYCLES=250000.
+Optimizing module $paramod\synchronizer_debounce\DEBOUNCE_CYCLES=20000.
+Optimizing module alu_8bit.
+Optimizing module edureg8_chip.
+Optimizing module instruction_decoder.
+Optimizing module instruction_fsm.
+Optimizing module register_file_8x8.
+Optimizing module writeback_unit.
+
+13.6.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod\display_controller\BLINK_CYCLES=250000'.
+Finding identical cells in module `$paramod\edureg8_top\DEBOUNCE_CYCLES=20000\BLINK_CYCLES=250000'.
+<suppressed ~3 debug messages>
+Finding identical cells in module `$paramod\synchronizer_debounce\DEBOUNCE_CYCLES=20000'.
+Finding identical cells in module `\alu_8bit'.
+<suppressed ~117 debug messages>
+Finding identical cells in module `\edureg8_chip'.
+Finding identical cells in module `\instruction_decoder'.
+<suppressed ~432 debug messages>
+Finding identical cells in module `\instruction_fsm'.
+<suppressed ~159 debug messages>
+Finding identical cells in module `\register_file_8x8'.
+<suppressed ~24 debug messages>
+Finding identical cells in module `\writeback_unit'.
+<suppressed ~3 debug messages>
+Removed a total of 246 cells.
+
+13.6.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module $paramod\display_controller\BLINK_CYCLES=250000..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 1/2 on $mux $procmux$687.
+    dead port 1/2 on $mux $procmux$696.
+    dead port 1/2 on $mux $procmux$705.
+    dead port 1/2 on $mux $procmux$714.
+    dead port 1/2 on $mux $procmux$723.
+Running muxtree optimizer on module $paramod\edureg8_top\DEBOUNCE_CYCLES=20000\BLINK_CYCLES=250000..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module $paramod\synchronizer_debounce\DEBOUNCE_CYCLES=20000..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \alu_8bit..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \edureg8_chip..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \instruction_decoder..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \instruction_fsm..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 2/2 on $mux $procmux$383.
+    dead port 2/2 on $mux $procmux$390.
+    dead port 2/2 on $mux $procmux$399.
+    dead port 2/2 on $mux $procmux$409.
+    dead port 1/2 on $mux $procmux$422.
+    dead port 2/2 on $mux $procmux$424.
+    dead port 2/2 on $mux $procmux$426.
+    dead port 2/2 on $mux $procmux$438.
+    dead port 2/2 on $mux $procmux$440.
+    dead port 1/2 on $mux $procmux$326.
+    dead port 2/2 on $mux $procmux$451.
+    dead port 2/2 on $mux $procmux$328.
+    dead port 1/2 on $mux $procmux$465.
+    dead port 2/2 on $mux $procmux$467.
+    dead port 2/2 on $mux $procmux$469.
+    dead port 2/2 on $mux $procmux$482.
+    dead port 2/2 on $mux $procmux$484.
+    dead port 2/2 on $mux $procmux$496.
+    dead port 2/2 on $mux $procmux$338.
+    dead port 1/2 on $mux $procmux$511.
+    dead port 1/2 on $mux $procmux$514.
+    dead port 2/2 on $mux $procmux$516.
+    dead port 2/2 on $mux $procmux$518.
+    dead port 1/2 on $mux $procmux$533.
+    dead port 2/2 on $mux $procmux$535.
+    dead port 2/2 on $mux $procmux$537.
+    dead port 2/2 on $mux $procmux$551.
+    dead port 2/2 on $mux $procmux$553.
+    dead port 2/2 on $mux $procmux$566.
+    dead port 2/2 on $mux $procmux$580.
+Running muxtree optimizer on module \register_file_8x8..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \writeback_unit..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 35 multiplexer ports.
+<suppressed ~58 debug messages>
+
+13.6.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module $paramod\display_controller\BLINK_CYCLES=250000.
+  Optimizing cells in module $paramod\edureg8_top\DEBOUNCE_CYCLES=20000\BLINK_CYCLES=250000.
+  Optimizing cells in module $paramod\synchronizer_debounce\DEBOUNCE_CYCLES=20000.
+  Optimizing cells in module \alu_8bit.
+    New input vector for $reduce_or cell $procmux$776_ANY: { $procmux$743_CMP [1] $procmux$743_CMP [4] }
+    New input vector for $reduce_or cell $procmux$756_ANY: { $procmux$743_CMP [0] $procmux$743_CMP [1] $procmux$743_CMP [2] $procmux$743_CMP [3] $procmux$743_CMP [4] }
+    New ctrl vector for $pmux cell $procmux$734: { $procmux$756_CTRL $auto$opt_reduce.cc:132:opt_mux$812 }
+    New ctrl vector for $pmux cell $procmux$760: { $procmux$745_CMP $procmux$756_CTRL $procmux$742_CMP $procmux$741_CMP $procmux$740_CMP $procmux$739_CMP $procmux$738_CMP $procmux$737_CMP $auto$opt_reduce.cc:132:opt_mux$816 $auto$opt_reduce.cc:132:opt_mux$814 }
+    New ctrl vector for $pmux cell $procmux$747: { $procmux$756_CTRL $procmux$738_CMP $procmux$737_CMP $auto$opt_reduce.cc:132:opt_mux$818 }
+    New ctrl vector for $pmux cell $procmux$774: $auto$opt_reduce.cc:132:opt_mux$820
+    New ctrl vector for $pmux cell $procmux$778: $auto$opt_reduce.cc:132:opt_mux$822
+    New input vector for $reduce_or cell $auto$opt_reduce.cc:126:opt_mux$811: { $procmux$735_CMP $procmux$736_CMP $procmux$737_CMP $procmux$738_CMP $procmux$739_CMP $procmux$740_CMP $procmux$741_CMP $procmux$742_CMP $procmux$744_CMP $procmux$745_CMP $procmux$746_CMP }
+    New input vector for $reduce_or cell $auto$opt_reduce.cc:126:opt_mux$813: { $procmux$735_CMP $procmux$746_CMP }
+    New input vector for $reduce_or cell $auto$opt_reduce.cc:126:opt_mux$815: { $procmux$736_CMP $procmux$744_CMP }
+    New input vector for $reduce_or cell $auto$opt_reduce.cc:126:opt_mux$817: { $procmux$735_CMP $procmux$736_CMP $procmux$739_CMP $procmux$740_CMP $procmux$741_CMP $procmux$742_CMP $procmux$744_CMP $procmux$745_CMP $procmux$746_CMP }
+    New input vector for $reduce_or cell $auto$opt_reduce.cc:126:opt_mux$819: { $procmux$743_CMP [3] $procmux$743_CMP [1] $procmux$743_CMP [4] }
+    New input vector for $reduce_or cell $auto$opt_reduce.cc:126:opt_mux$819: { $procmux$743_CMP [1] $procmux$743_CMP [3] $procmux$743_CMP [4] }
+  Optimizing cells in module \alu_8bit.
+  Optimizing cells in module \edureg8_chip.
+  Optimizing cells in module \instruction_decoder.
+    New input vector for $reduce_or cell $procmux$634_ANY: { $procmux$607_CMP [0] $procmux$607_CMP [1] $procmux$607_CMP [2] $procmux$607_CMP [3] $procmux$607_CMP [4] }
+    New input vector for $reduce_or cell $procmux$633_ANY: { $procmux$606_CMP [0] $procmux$606_CMP [1] $procmux$606_CMP [2] $procmux$606_CMP [3] $procmux$606_CMP [4] }
+    New ctrl vector for $pmux cell $procmux$611: { $auto$opt_reduce.cc:132:opt_mux$824 $procmux$603_CMP }
+    New ctrl vector for $pmux cell $procmux$647: { $auto$opt_reduce.cc:132:opt_mux$828 $auto$opt_reduce.cc:132:opt_mux$826 }
+    New ctrl vector for $pmux cell $procmux$602: { $procmux$610_CMP $auto$opt_reduce.cc:132:opt_mux$830 }
+    New ctrl vector for $pmux cell $procmux$665: { $procmux$605_CMP $auto$opt_reduce.cc:132:opt_mux$832 }
+    New ctrl vector for $pmux cell $procmux$638: { $auto$opt_reduce.cc:132:opt_mux$836 $auto$opt_reduce.cc:132:opt_mux$834 }
+    New ctrl vector for $pmux cell $procmux$674: { $auto$opt_reduce.cc:132:opt_mux$840 $auto$opt_reduce.cc:132:opt_mux$838 }
+    New ctrl vector for $pmux cell $procmux$620: { $procmux$609_CMP $auto$opt_reduce.cc:132:opt_mux$842 }
+    New ctrl vector for $pmux cell $procmux$656: { $procmux$604_CMP $auto$opt_reduce.cc:132:opt_mux$844 }
+    New ctrl vector for $pmux cell $procmux$629: { $auto$opt_reduce.cc:132:opt_mux$848 $auto$opt_reduce.cc:132:opt_mux$846 }
+    New input vector for $reduce_or cell $auto$opt_reduce.cc:126:opt_mux$823: { $procmux$604_CMP $procmux$605_CMP $procmux$608_CMP $procmux$609_CMP $procmux$610_CMP $procmux$606_CMP [0] $procmux$606_CMP [1] $procmux$606_CMP [2] $procmux$606_CMP [3] $procmux$606_CMP [4] $procmux$607_CMP [0] $procmux$607_CMP [1] $procmux$607_CMP [2] $procmux$607_CMP [3] $procmux$607_CMP [4] }
+    New input vector for $reduce_or cell $auto$opt_reduce.cc:126:opt_mux$825: { $procmux$603_CMP $procmux$609_CMP $procmux$610_CMP }
+    New input vector for $reduce_or cell $auto$opt_reduce.cc:126:opt_mux$827: { $procmux$604_CMP $procmux$605_CMP $procmux$608_CMP $procmux$606_CMP [0] $procmux$606_CMP [1] $procmux$606_CMP [2] $procmux$606_CMP [3] $procmux$606_CMP [4] $procmux$607_CMP [0] $procmux$607_CMP [1] $procmux$607_CMP [2] $procmux$607_CMP [3] $procmux$607_CMP [4] }
+    New input vector for $reduce_or cell $auto$opt_reduce.cc:126:opt_mux$829: { $procmux$603_CMP $procmux$604_CMP $procmux$605_CMP $procmux$608_CMP $procmux$609_CMP $procmux$606_CMP [0] $procmux$606_CMP [1] $procmux$606_CMP [2] $procmux$606_CMP [3] $procmux$606_CMP [4] $procmux$607_CMP [0] $procmux$607_CMP [1] $procmux$607_CMP [2] $procmux$607_CMP [3] $procmux$607_CMP [4] }
+    New input vector for $reduce_or cell $auto$opt_reduce.cc:126:opt_mux$831: { $procmux$603_CMP $procmux$604_CMP $procmux$608_CMP $procmux$609_CMP $procmux$610_CMP $procmux$606_CMP [0] $procmux$606_CMP [1] $procmux$606_CMP [2] $procmux$606_CMP [3] $procmux$606_CMP [4] $procmux$607_CMP [0] $procmux$607_CMP [1] $procmux$607_CMP [2] $procmux$607_CMP [3] $procmux$607_CMP [4] }
+    New input vector for $reduce_or cell $auto$opt_reduce.cc:126:opt_mux$833: { $procmux$603_CMP $procmux$604_CMP $procmux$608_CMP $procmux$609_CMP $procmux$610_CMP $procmux$606_CMP [0] $procmux$606_CMP [1] $procmux$606_CMP [2] $procmux$606_CMP [3] $procmux$606_CMP [4] }
+    New input vector for $reduce_or cell $auto$opt_reduce.cc:126:opt_mux$835: { $procmux$605_CMP $procmux$607_CMP [0] $procmux$607_CMP [1] $procmux$607_CMP [2] $procmux$607_CMP [3] $procmux$607_CMP [4] }
+    New input vector for $reduce_or cell $auto$opt_reduce.cc:126:opt_mux$837: { $procmux$603_CMP $procmux$608_CMP $procmux$609_CMP $procmux$606_CMP [0] $procmux$606_CMP [1] $procmux$606_CMP [2] $procmux$606_CMP [3] $procmux$606_CMP [4] $procmux$607_CMP [0] $procmux$607_CMP [1] $procmux$607_CMP [2] $procmux$607_CMP [3] $procmux$607_CMP [4] }
+    New input vector for $reduce_or cell $auto$opt_reduce.cc:126:opt_mux$839: { $procmux$604_CMP $procmux$605_CMP $procmux$610_CMP }
+    New input vector for $reduce_or cell $auto$opt_reduce.cc:126:opt_mux$841: { $procmux$603_CMP $procmux$604_CMP $procmux$605_CMP $procmux$608_CMP $procmux$610_CMP $procmux$606_CMP [0] $procmux$606_CMP [1] $procmux$606_CMP [2] $procmux$606_CMP [3] $procmux$606_CMP [4] $procmux$607_CMP [0] $procmux$607_CMP [1] $procmux$607_CMP [2] $procmux$607_CMP [3] $procmux$607_CMP [4] }
+    New input vector for $reduce_or cell $auto$opt_reduce.cc:126:opt_mux$843: { $procmux$603_CMP $procmux$605_CMP $procmux$608_CMP $procmux$609_CMP $procmux$610_CMP $procmux$606_CMP [0] $procmux$606_CMP [1] $procmux$606_CMP [2] $procmux$606_CMP [3] $procmux$606_CMP [4] $procmux$607_CMP [0] $procmux$607_CMP [1] $procmux$607_CMP [2] $procmux$607_CMP [3] $procmux$607_CMP [4] }
+    New input vector for $reduce_or cell $auto$opt_reduce.cc:126:opt_mux$845: { $procmux$603_CMP $procmux$608_CMP $procmux$609_CMP $procmux$606_CMP [0] $procmux$606_CMP [1] $procmux$606_CMP [2] $procmux$606_CMP [3] $procmux$606_CMP [4] $procmux$607_CMP [0] $procmux$607_CMP [1] $procmux$607_CMP [2] $procmux$607_CMP [3] $procmux$607_CMP [4] }
+    New input vector for $reduce_or cell $auto$opt_reduce.cc:126:opt_mux$847: { $procmux$604_CMP $procmux$605_CMP $procmux$610_CMP }
+    New input vector for $reduce_or cell $auto$opt_reduce.cc:126:opt_mux$823: { $procmux$606_CMP [0] $procmux$606_CMP [1] $procmux$606_CMP [2] $procmux$606_CMP [3] $procmux$606_CMP [4] $procmux$604_CMP $procmux$605_CMP $procmux$607_CMP [0] $procmux$607_CMP [1] $procmux$607_CMP [2] $procmux$607_CMP [3] $procmux$607_CMP [4] $procmux$608_CMP $procmux$609_CMP $procmux$610_CMP }
+    New input vector for $reduce_or cell $auto$opt_reduce.cc:126:opt_mux$827: { $procmux$606_CMP [0] $procmux$606_CMP [1] $procmux$606_CMP [2] $procmux$606_CMP [3] $procmux$606_CMP [4] $procmux$604_CMP $procmux$605_CMP $procmux$607_CMP [0] $procmux$607_CMP [1] $procmux$607_CMP [2] $procmux$607_CMP [3] $procmux$607_CMP [4] $procmux$608_CMP }
+    New input vector for $reduce_or cell $auto$opt_reduce.cc:126:opt_mux$829: { $procmux$606_CMP [0] $procmux$606_CMP [1] $procmux$606_CMP [2] $procmux$606_CMP [3] $procmux$606_CMP [4] $procmux$603_CMP $procmux$604_CMP $procmux$605_CMP $procmux$607_CMP [0] $procmux$607_CMP [1] $procmux$607_CMP [2] $procmux$607_CMP [3] $procmux$607_CMP [4] $procmux$608_CMP $procmux$609_CMP }
+    New input vector for $reduce_or cell $auto$opt_reduce.cc:126:opt_mux$831: { $procmux$606_CMP [0] $procmux$606_CMP [1] $procmux$606_CMP [2] $procmux$606_CMP [3] $procmux$606_CMP [4] $procmux$603_CMP $procmux$604_CMP $procmux$607_CMP [0] $procmux$607_CMP [1] $procmux$607_CMP [2] $procmux$607_CMP [3] $procmux$607_CMP [4] $procmux$608_CMP $procmux$609_CMP $procmux$610_CMP }
+    New input vector for $reduce_or cell $auto$opt_reduce.cc:126:opt_mux$833: { $procmux$606_CMP [0] $procmux$606_CMP [1] $procmux$606_CMP [2] $procmux$606_CMP [3] $procmux$606_CMP [4] $procmux$603_CMP $procmux$604_CMP $procmux$608_CMP $procmux$609_CMP $procmux$610_CMP }
+    New input vector for $reduce_or cell $auto$opt_reduce.cc:126:opt_mux$837: { $procmux$606_CMP [0] $procmux$606_CMP [1] $procmux$606_CMP [2] $procmux$606_CMP [3] $procmux$606_CMP [4] $procmux$603_CMP $procmux$607_CMP [0] $procmux$607_CMP [1] $procmux$607_CMP [2] $procmux$607_CMP [3] $procmux$607_CMP [4] $procmux$608_CMP $procmux$609_CMP }
+    New input vector for $reduce_or cell $auto$opt_reduce.cc:126:opt_mux$841: { $procmux$606_CMP [0] $procmux$606_CMP [1] $procmux$606_CMP [2] $procmux$606_CMP [3] $procmux$606_CMP [4] $procmux$603_CMP $procmux$604_CMP $procmux$605_CMP $procmux$607_CMP [0] $procmux$607_CMP [1] $procmux$607_CMP [2] $procmux$607_CMP [3] $procmux$607_CMP [4] $procmux$608_CMP $procmux$610_CMP }
+    New input vector for $reduce_or cell $auto$opt_reduce.cc:126:opt_mux$843: { $procmux$606_CMP [0] $procmux$606_CMP [1] $procmux$606_CMP [2] $procmux$606_CMP [3] $procmux$606_CMP [4] $procmux$603_CMP $procmux$605_CMP $procmux$607_CMP [0] $procmux$607_CMP [1] $procmux$607_CMP [2] $procmux$607_CMP [3] $procmux$607_CMP [4] $procmux$608_CMP $procmux$609_CMP $procmux$610_CMP }
+    New input vector for $reduce_or cell $auto$opt_reduce.cc:126:opt_mux$845: { $procmux$606_CMP [0] $procmux$606_CMP [1] $procmux$606_CMP [2] $procmux$606_CMP [3] $procmux$606_CMP [4] $procmux$603_CMP $procmux$607_CMP [0] $procmux$607_CMP [1] $procmux$607_CMP [2] $procmux$607_CMP [3] $procmux$607_CMP [4] $procmux$608_CMP $procmux$609_CMP }
+  Optimizing cells in module \instruction_decoder.
+  Optimizing cells in module \instruction_fsm.
+    New input vector for $reduce_or cell $procmux$598_ANY: { $procmux$598_CMP [0] $procmux$598_CMP [1] $procmux$598_CMP [2] $procmux$598_CMP [3] $procmux$598_CMP [4] }
+    New input vector for $reduce_or cell $procmux$597_ANY: { $procmux$597_CMP [0] $procmux$597_CMP [1] $procmux$597_CMP [2] $procmux$597_CMP [3] $procmux$597_CMP [4] }
+    New input vector for $reduce_or cell $procmux$354_ANY: { $eq$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/instruction_fsm.v:190$50_Y $eq$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/instruction_fsm.v:191$52_Y }
+    New ctrl vector for $pmux cell $procmux$360: { $eq$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/instruction_fsm.v:187$38_Y $eq$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/instruction_fsm.v:188$42_Y $auto$opt_reduce.cc:132:opt_mux$852 $auto$opt_reduce.cc:132:opt_mux$850 }
+    New ctrl vector for $pmux cell $procmux$342: { $eq$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/instruction_fsm.v:188$42_Y $eq$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/instruction_fsm.v:189$46_Y $auto$opt_reduce.cc:132:opt_mux$854 \busy $eq$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/instruction_fsm.v:186$35_Y }
+    New ctrl vector for $pmux cell $procmux$350: { $eq$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/instruction_fsm.v:187$38_Y $eq$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/instruction_fsm.v:188$42_Y $auto$opt_reduce.cc:132:opt_mux$858 \busy $auto$opt_reduce.cc:132:opt_mux$856 }
+    New ctrl vector for $pmux cell $procmux$593: { $procmux$601_CMP $auto$opt_reduce.cc:132:opt_mux$862 $auto$opt_reduce.cc:132:opt_mux$860 }
+    New input vector for $reduce_or cell $auto$opt_reduce.cc:126:opt_mux$851: { $eq$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/instruction_fsm.v:189$46_Y $eq$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/instruction_fsm.v:190$50_Y $eq$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/instruction_fsm.v:191$52_Y }
+    New input vector for $reduce_or cell $auto$opt_reduce.cc:126:opt_mux$853: { $eq$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/instruction_fsm.v:187$38_Y $eq$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/instruction_fsm.v:190$50_Y $eq$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/instruction_fsm.v:191$52_Y }
+    New input vector for $reduce_or cell $auto$opt_reduce.cc:126:opt_mux$855: { \error $eq$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/instruction_fsm.v:186$35_Y }
+    New input vector for $reduce_or cell $auto$opt_reduce.cc:126:opt_mux$857: { $eq$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/instruction_fsm.v:189$46_Y $eq$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/instruction_fsm.v:190$50_Y $eq$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/instruction_fsm.v:191$52_Y }
+    New input vector for $reduce_or cell $auto$opt_reduce.cc:126:opt_mux$859: { $procmux$594_CMP $procmux$600_CMP }
+    New input vector for $reduce_or cell $auto$opt_reduce.cc:126:opt_mux$861: { $procmux$595_CMP $procmux$596_CMP $procmux$597_CMP [0] $procmux$597_CMP [1] $procmux$597_CMP [2] $procmux$597_CMP [3] $procmux$597_CMP [4] $procmux$598_CMP [0] $procmux$598_CMP [1] $procmux$598_CMP [2] $procmux$598_CMP [3] $procmux$598_CMP [4] $procmux$599_CMP }
+    New input vector for $reduce_or cell $auto$opt_reduce.cc:126:opt_mux$861: { $procmux$597_CMP [0] $procmux$597_CMP [1] $procmux$597_CMP [2] $procmux$597_CMP [3] $procmux$597_CMP [4] $procmux$595_CMP $procmux$596_CMP $procmux$598_CMP [0] $procmux$598_CMP [1] $procmux$598_CMP [2] $procmux$598_CMP [3] $procmux$598_CMP [4] $procmux$599_CMP }
+  Optimizing cells in module \instruction_fsm.
+  Optimizing cells in module \register_file_8x8.
+  Optimizing cells in module \writeback_unit.
+Performed a total of 60 changes.
+
+13.6.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod\display_controller\BLINK_CYCLES=250000'.
+Finding identical cells in module `$paramod\edureg8_top\DEBOUNCE_CYCLES=20000\BLINK_CYCLES=250000'.
+Finding identical cells in module `$paramod\synchronizer_debounce\DEBOUNCE_CYCLES=20000'.
+Finding identical cells in module `\alu_8bit'.
+Finding identical cells in module `\edureg8_chip'.
+Finding identical cells in module `\instruction_decoder'.
+<suppressed ~9 debug messages>
+Finding identical cells in module `\instruction_fsm'.
+<suppressed ~6 debug messages>
+Finding identical cells in module `\register_file_8x8'.
+Finding identical cells in module `\writeback_unit'.
+Removed a total of 5 cells.
+
+13.6.6. Executing OPT_RMDFF pass (remove dff with constant values).
+
+13.6.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod\display_controller\BLINK_CYCLES=250000..
+Finding unused cells or wires in module $paramod\edureg8_top\DEBOUNCE_CYCLES=20000\BLINK_CYCLES=250000..
+Finding unused cells or wires in module $paramod\synchronizer_debounce\DEBOUNCE_CYCLES=20000..
+Finding unused cells or wires in module \alu_8bit..
+Finding unused cells or wires in module \edureg8_chip..
+Finding unused cells or wires in module \instruction_decoder..
+Finding unused cells or wires in module \instruction_fsm..
+Finding unused cells or wires in module \register_file_8x8..
+Finding unused cells or wires in module \writeback_unit..
+Removed 6 unused cells and 214 unused wires.
+<suppressed ~13 debug messages>
+
+13.6.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\display_controller\BLINK_CYCLES=250000.
+Optimizing module $paramod\edureg8_top\DEBOUNCE_CYCLES=20000\BLINK_CYCLES=250000.
+Optimizing module $paramod\synchronizer_debounce\DEBOUNCE_CYCLES=20000.
+Optimizing module alu_8bit.
+Optimizing module edureg8_chip.
+Optimizing module instruction_decoder.
+Optimizing module instruction_fsm.
+Optimizing module register_file_8x8.
+Optimizing module writeback_unit.
+
+13.6.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+13.6.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module $paramod\display_controller\BLINK_CYCLES=250000..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module $paramod\edureg8_top\DEBOUNCE_CYCLES=20000\BLINK_CYCLES=250000..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module $paramod\synchronizer_debounce\DEBOUNCE_CYCLES=20000..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \alu_8bit..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \edureg8_chip..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \instruction_decoder..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \instruction_fsm..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \register_file_8x8..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \writeback_unit..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~58 debug messages>
+
+13.6.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module $paramod\display_controller\BLINK_CYCLES=250000.
+  Optimizing cells in module $paramod\edureg8_top\DEBOUNCE_CYCLES=20000\BLINK_CYCLES=250000.
+  Optimizing cells in module $paramod\synchronizer_debounce\DEBOUNCE_CYCLES=20000.
+  Optimizing cells in module \alu_8bit.
+  Optimizing cells in module \edureg8_chip.
+  Optimizing cells in module \instruction_decoder.
+  Optimizing cells in module \instruction_fsm.
+  Optimizing cells in module \register_file_8x8.
+  Optimizing cells in module \writeback_unit.
+Performed a total of 0 changes.
+
+13.6.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod\display_controller\BLINK_CYCLES=250000'.
+Finding identical cells in module `$paramod\edureg8_top\DEBOUNCE_CYCLES=20000\BLINK_CYCLES=250000'.
+Finding identical cells in module `$paramod\synchronizer_debounce\DEBOUNCE_CYCLES=20000'.
+Finding identical cells in module `\alu_8bit'.
+Finding identical cells in module `\edureg8_chip'.
+Finding identical cells in module `\instruction_decoder'.
+Finding identical cells in module `\instruction_fsm'.
+Finding identical cells in module `\register_file_8x8'.
+Finding identical cells in module `\writeback_unit'.
+Removed a total of 0 cells.
+
+13.6.13. Executing OPT_RMDFF pass (remove dff with constant values).
+
+13.6.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod\display_controller\BLINK_CYCLES=250000..
+Finding unused cells or wires in module $paramod\edureg8_top\DEBOUNCE_CYCLES=20000\BLINK_CYCLES=250000..
+Finding unused cells or wires in module $paramod\synchronizer_debounce\DEBOUNCE_CYCLES=20000..
+Finding unused cells or wires in module \alu_8bit..
+Finding unused cells or wires in module \edureg8_chip..
+Finding unused cells or wires in module \instruction_decoder..
+Finding unused cells or wires in module \instruction_fsm..
+Finding unused cells or wires in module \register_file_8x8..
+Finding unused cells or wires in module \writeback_unit..
+
+13.6.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\display_controller\BLINK_CYCLES=250000.
+Optimizing module $paramod\edureg8_top\DEBOUNCE_CYCLES=20000\BLINK_CYCLES=250000.
+Optimizing module $paramod\synchronizer_debounce\DEBOUNCE_CYCLES=20000.
+Optimizing module alu_8bit.
+Optimizing module edureg8_chip.
+Optimizing module instruction_decoder.
+Optimizing module instruction_fsm.
+Optimizing module register_file_8x8.
+Optimizing module writeback_unit.
+
+13.6.16. Finished OPT passes. (There is nothing left to do.)
+
+13.7. Executing WREDUCE pass (reducing word size of cells).
+Removed top 14 bits (of 32) from port B of cell $paramod\display_controller\BLINK_CYCLES=250000.$ge$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/display_controller.v:32$119 ($ge).
+Removed top 3 bits (of 4) from port B of cell $paramod\edureg8_top\DEBOUNCE_CYCLES=20000\BLINK_CYCLES=250000.$eq$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/edureg8_top.v:146$134 ($eq).
+Removed top 17 bits (of 32) from port B of cell $paramod\synchronizer_debounce\DEBOUNCE_CYCLES=20000.$ge$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/synchronizer_debounce.v:48$128 ($ge).
+Removed top 1 bits (of 9) from port A of cell alu_8bit.$add$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/alu_8bit.v:54$4 ($add).
+Removed top 1 bits (of 9) from port B of cell alu_8bit.$add$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/alu_8bit.v:54$4 ($add).
+Removed top 8 bits (of 9) from port B of cell alu_8bit.$add$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/alu_8bit.v:54$5 ($add).
+Removed top 1 bits (of 4) from port B of cell alu_8bit.$procmux$740_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell alu_8bit.$procmux$741_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell alu_8bit.$procmux$742_CMP0 ($eq).
+Removed top 2 bits (of 4) from port B of cell alu_8bit.$procmux$743_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell alu_8bit.$procmux$743_CMP1 ($eq).
+Removed top 2 bits (of 4) from port B of cell alu_8bit.$procmux$744_CMP0 ($eq).
+Removed top 3 bits (of 4) from port B of cell alu_8bit.$procmux$745_CMP0 ($eq).
+Removed top 2 bits (of 4) from port B of cell instruction_decoder.$procmux$607_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell instruction_decoder.$procmux$607_CMP1 ($eq).
+Removed top 1 bits (of 4) from port B of cell instruction_decoder.$procmux$607_CMP2 ($eq).
+Removed top 1 bits (of 4) from port B of cell instruction_decoder.$procmux$607_CMP3 ($eq).
+Removed top 1 bits (of 4) from port B of cell instruction_decoder.$procmux$607_CMP4 ($eq).
+Removed top 2 bits (of 4) from port B of cell instruction_decoder.$procmux$608_CMP0 ($eq).
+Removed top 3 bits (of 4) from port B of cell instruction_decoder.$procmux$609_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell instruction_fsm.$eq$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/instruction_fsm.v:186$35 ($eq).
+Removed top 3 bits (of 4) from port B of cell instruction_fsm.$eq$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/instruction_fsm.v:187$38 ($eq).
+Removed top 2 bits (of 4) from port B of cell instruction_fsm.$eq$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/instruction_fsm.v:188$42 ($eq).
+Removed top 2 bits (of 4) from port B of cell instruction_fsm.$eq$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/instruction_fsm.v:189$46 ($eq).
+Removed top 1 bits (of 4) from port B of cell instruction_fsm.$eq$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/instruction_fsm.v:190$50 ($eq).
+Removed top 1 bits (of 4) from port B of cell instruction_fsm.$eq$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/instruction_fsm.v:191$52 ($eq).
+Removed top 1 bits (of 4) from port B of cell instruction_fsm.$eq$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/instruction_fsm.v:212$56 ($eq).
+Removed top 3 bits (of 5) from mux cell instruction_fsm.$procmux$323 ($mux).
+Removed top 2 bits (of 5) from mux cell instruction_fsm.$procmux$336 ($mux).
+Removed top 2 bits (of 4) from mux cell instruction_fsm.$procmux$397 ($mux).
+Removed top 3 bits (of 4) from mux cell instruction_fsm.$procmux$407 ($mux).
+Removed top 2 bits (of 4) from mux cell instruction_fsm.$procmux$419 ($mux).
+Removed top 1 bits (of 4) from mux cell instruction_fsm.$procmux$462 ($mux).
+Removed top 1 bits (of 4) from mux cell instruction_fsm.$procmux$530 ($mux).
+Removed top 1 bits (of 4) from mux cell instruction_fsm.$procmux$593 ($pmux).
+Removed top 2 bits (of 4) from port B of cell instruction_fsm.$procmux$598_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell instruction_fsm.$procmux$598_CMP1 ($eq).
+Removed top 1 bits (of 4) from port B of cell instruction_fsm.$procmux$598_CMP2 ($eq).
+Removed top 1 bits (of 4) from port B of cell instruction_fsm.$procmux$598_CMP3 ($eq).
+Removed top 1 bits (of 4) from port B of cell instruction_fsm.$procmux$598_CMP4 ($eq).
+Removed top 2 bits (of 4) from port B of cell instruction_fsm.$procmux$599_CMP0 ($eq).
+Removed top 3 bits (of 4) from port B of cell instruction_fsm.$procmux$600_CMP0 ($eq).
+Removed top 2 bits (of 4) from wire instruction_fsm.$12\next_state[3:0].
+Removed top 2 bits (of 4) from wire instruction_fsm.$14\next_state[3:0].
+Removed top 2 bits (of 5) from wire instruction_fsm.$2\step_done[4:0].
+Removed top 3 bits (of 5) from wire instruction_fsm.$3\step_done[4:0].
+Removed top 1 bits (of 4) from wire instruction_fsm.$5\next_state[3:0].
+Removed top 1 bits (of 4) from wire instruction_fsm.$6\next_state[3:0].
+Removed top 1 bits (of 4) from wire instruction_fsm.opcode_next_state.
+Removed top 1 bits (of 3) from port B of cell register_file_8x8.$procmux$163_CMP0 ($eq).
+Removed top 1 bits (of 3) from port B of cell register_file_8x8.$procmux$162_CMP0 ($eq).
+Removed top 2 bits (of 3) from port B of cell register_file_8x8.$procmux$164_CMP0 ($eq).
+Removed top 1 bits (of 3) from port B of cell register_file_8x8.$procmux$172_CMP0 ($eq).
+Removed top 1 bits (of 3) from port B of cell register_file_8x8.$procmux$171_CMP0 ($eq).
+Removed top 2 bits (of 3) from port B of cell register_file_8x8.$procmux$173_CMP0 ($eq).
+Removed top 1 bits (of 3) from port B of cell register_file_8x8.$procmux$217_CMP0 ($eq).
+Removed top 1 bits (of 3) from port B of cell register_file_8x8.$procmux$207_CMP0 ($eq).
+Removed top 2 bits (of 3) from port B of cell register_file_8x8.$procmux$228_CMP0 ($eq).
+
+13.8. Executing PEEPOPT pass (run peephole optimizers).
+
+13.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod\display_controller\BLINK_CYCLES=250000..
+Finding unused cells or wires in module $paramod\edureg8_top\DEBOUNCE_CYCLES=20000\BLINK_CYCLES=250000..
+Finding unused cells or wires in module $paramod\synchronizer_debounce\DEBOUNCE_CYCLES=20000..
+Finding unused cells or wires in module \alu_8bit..
+Finding unused cells or wires in module \edureg8_chip..
+Finding unused cells or wires in module \instruction_decoder..
+Finding unused cells or wires in module \instruction_fsm..
+Finding unused cells or wires in module \register_file_8x8..
+Finding unused cells or wires in module \writeback_unit..
+Removed 0 unused cells and 7 unused wires.
+<suppressed ~1 debug messages>
+
+13.10. Executing TECHMAP pass (map to technology primitives).
+
+13.10.1. Executing Verilog-2005 frontend: /opt/eda/yosys-0.9/bin/../share/yosys/cmp2lut.v
+Parsing Verilog input from `/opt/eda/yosys-0.9/bin/../share/yosys/cmp2lut.v' to AST representation.
+Generating RTLIL representation for module `\_90_lut_cmp_'.
+Successfully finished Verilog frontend.
+
+13.10.2. Continuing TECHMAP pass.
+No more expansions possible.
+<suppressed ~432 debug messages>
+
+13.11. Executing ALUMACC pass (create $alu and $macc cells).
+Extracting $alu and $macc cells in module $paramod\display_controller\BLINK_CYCLES=250000:
+  creating $macc model for $add$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/display_controller.v:36$121 ($add).
+  creating $alu model for $macc $add$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/display_controller.v:36$121.
+  creating $alu model for $ge$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/display_controller.v:32$119 ($ge): new $alu
+  creating $alu cell for $ge$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/display_controller.v:32$119: $auto$alumacc.cc:474:replace_alu$871
+  creating $alu cell for $add$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/display_controller.v:36$121: $auto$alumacc.cc:474:replace_alu$884
+  created 2 $alu and 0 $macc cells.
+Extracting $alu and $macc cells in module $paramod\edureg8_top\DEBOUNCE_CYCLES=20000\BLINK_CYCLES=250000:
+  created 0 $alu and 0 $macc cells.
+Extracting $alu and $macc cells in module $paramod\synchronizer_debounce\DEBOUNCE_CYCLES=20000:
+  creating $macc model for $add$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/synchronizer_debounce.v:52$129 ($add).
+  creating $alu model for $macc $add$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/synchronizer_debounce.v:52$129.
+  creating $alu model for $ge$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/synchronizer_debounce.v:48$128 ($ge): new $alu
+  creating $alu cell for $ge$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/synchronizer_debounce.v:48$128: $auto$alumacc.cc:474:replace_alu$888
+  creating $alu cell for $add$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/synchronizer_debounce.v:52$129: $auto$alumacc.cc:474:replace_alu$901
+  created 2 $alu and 0 $macc cells.
+Extracting $alu and $macc cells in module alu_8bit:
+  creating $macc model for $add$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/alu_8bit.v:54$4 ($add).
+  creating $macc model for $add$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/alu_8bit.v:54$5 ($add).
+  merging $macc model for $add$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/alu_8bit.v:54$4 into $add$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/alu_8bit.v:54$5.
+  creating $alu model for $macc $add$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/alu_8bit.v:54$5.
+  creating $alu cell for $add$/home/echiphub/final_folder/EDUREG8_STAGE7_ELECTRICAL_CLOSURE/rtl/alu_8bit.v:54$5: $auto$alumacc.cc:474:replace_alu$904
+  created 1 $alu and 0 $macc cells.
+Extracting $alu and $macc cells in module edureg8_chip:
+  created 0 $alu and 0 $macc cells.
+Extracting $alu and $macc cells in module instruction_decoder:
+  created 0 $alu and 0 $macc cells.
+Extracting $alu and $macc cells in module instruction_fsm:
+  created 0 $alu and 0 $macc cells.
+Extracting $alu and $macc cells in module register_file_8x8:
+  created 0 $alu and 0 $macc cells.
+Extracting $alu and $macc cells in module writeback_unit:
+  created 0 $alu and 0 $macc cells.
+
+13.12. Executing SHARE pass (SAT-based resource sharing).
+
+13.13. Executing OPT pass (performing simple optimizations).
+
+13.13.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\display_controller\BLINK_CYCLES=250000.
+Optimizing module $paramod\edureg8_top\DEBOUNCE_CYCLES=20000\BLINK_CYCLES=250000.
+Optimizing module $paramod\synchronizer_debounce\DEBOUNCE_CYCLES=20000.
+Optimizing module alu_8bit.
+Optimizing module edureg8_chip.
+Optimizing module instruction_decoder.
+Optimizing module instruction_fsm.
+Optimizing module register_file_8x8.
+Optimizing module writeback_unit.
+
+13.13.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod\display_controller\BLINK_CYCLES=250000'.
+Finding identical cells in module `$paramod\edureg8_top\DEBOUNCE_CYCLES=20000\BLINK_CYCLES=250000'.
+Finding identical cells in module `$paramod\synchronizer_debounce\DEBOUNCE_CYCLES=20000'.
+Finding identical cells in module `\alu_8bit'.
+Finding identical cells in module `\edureg8_chip'.
+Finding identical cells in module `\instruction_decoder'.
+Finding identical cells in module `\instruction_fsm'.
+Finding identical cells in module `\register_file_8x8'.
+Finding identical cells in module `\writeback_unit'.
+Removed a total of 0 cells.
+
+13.13.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module $paramod\display_controller\BLINK_CYCLES=250000..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module $paramod\edureg8_top\DEBOUNCE_CYCLES=20000\BLINK_CYCLES=250000..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module $paramod\synchronizer_debounce\DEBOUNCE_CYCLES=20000..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \alu_8bit..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \edureg8_chip..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \instruction_decoder..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \instruction_fsm..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \register_file_8x8..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \writeback_unit..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~58 debug messages>
+
+13.13.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module $paramod\display_controller\BLINK_CYCLES=250000.
+    New input vector for $reduce_or cell $auto$alumacc.cc:509:replace_alu$882: { $auto$rtlil.cc:1832:Not$881 $auto$rtlil.cc:1835:ReduceAnd$875 }
+    New input vector for $reduce_and cell $auto$alumacc.cc:64:get_eq$874: { $auto$alumacc.cc:490:replace_alu$872 [0] $auto$alumacc.cc:490:replace_alu$872 [1] $auto$alumacc.cc:490:replace_alu$872 [2] $auto$alumacc.cc:490:replace_alu$872 [3] $auto$alumacc.cc:490:replace_alu$872 [4] $auto$alumacc.cc:490:replace_alu$872 [5] $auto$alumacc.cc:490:replace_alu$872 [6] $auto$alumacc.cc:490:replace_alu$872 [7] $auto$alumacc.cc:490:replace_alu$872 [8] $auto$alumacc.cc:490:replace_alu$872 [9] $auto$alumacc.cc:490:replace_alu$872 [10] $auto$alumacc.cc:490:replace_alu$872 [11] $auto$alumacc.cc:490:replace_alu$872 [12] $auto$alumacc.cc:490:replace_alu$872 [13] $auto$alumacc.cc:490:replace_alu$872 [14] $auto$alumacc.cc:490:replace_alu$872 [15] $auto$alumacc.cc:490:replace_alu$872 [16] $auto$alumacc.cc:490:replace_alu$872 [17] }
+  Optimizing cells in module $paramod\display_controller\BLINK_CYCLES=250000.
+  Optimizing cells in module $paramod\edureg8_top\DEBOUNCE_CYCLES=20000\BLINK_CYCLES=250000.
+  Optimizing cells in module $paramod\synchronizer_debounce\DEBOUNCE_CYCLES=20000.
+    New input vector for $reduce_or cell $auto$alumacc.cc:509:replace_alu$899: { $auto$rtlil.cc:1832:Not$898 $auto$rtlil.cc:1835:ReduceAnd$892 }
+    New input vector for $reduce_and cell $auto$alumacc.cc:64:get_eq$891: { $auto$alumacc.cc:490:replace_alu$889 [0] $auto$alumacc.cc:490:replace_alu$889 [1] $auto$alumacc.cc:490:replace_alu$889 [2] $auto$alumacc.cc:490:replace_alu$889 [3] $auto$alumacc.cc:490:replace_alu$889 [4] $auto$alumacc.cc:490:replace_alu$889 [5] $auto$alumacc.cc:490:replace_alu$889 [6] $auto$alumacc.cc:490:replace_alu$889 [7] $auto$alumacc.cc:490:replace_alu$889 [8] $auto$alumacc.cc:490:replace_alu$889 [9] $auto$alumacc.cc:490:replace_alu$889 [10] $auto$alumacc.cc:490:replace_alu$889 [11] $auto$alumacc.cc:490:replace_alu$889 [12] $auto$alumacc.cc:490:replace_alu$889 [13] $auto$alumacc.cc:490:replace_alu$889 [14] }
+  Optimizing cells in module $paramod\synchronizer_debounce\DEBOUNCE_CYCLES=20000.
+  Optimizing cells in module \alu_8bit.
+  Optimizing cells in module \edureg8_chip.
+  Optimizing cells in module \instruction_decoder.
+  Optimizing cells in module \instruction_fsm.
+  Optimizing cells in module \register_file_8x8.
+  Optimizing cells in module \writeback_unit.
+Performed a total of 4 changes.
+
+13.13.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod\display_controller\BLINK_CYCLES=250000'.
+Finding identical cells in module `$paramod\edureg8_top\DEBOUNCE_CYCLES=20000\BLINK_CYCLES=250000'.
+Finding identical cells in module `$paramod\synchronizer_debounce\DEBOUNCE_CYCLES=20000'.
+Finding identical cells in module `\alu_8bit'.
+Finding identical cells in module `\edureg8_chip'.
+Finding identical cells in module `\instruction_decoder'.
+Finding identical cells in module `\instruction_fsm'.
+Finding identical cells in module `\register_file_8x8'.
+Finding identical cells in module `\writeback_unit'.
+Removed a total of 0 cells.
+
+13.13.6. Executing OPT_RMDFF pass (remove dff with constant values).
+
+13.13.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod\display_controller\BLINK_CYCLES=250000..
+Finding unused cells or wires in module $paramod\edureg8_top\DEBOUNCE_CYCLES=20000\BLINK_CYCLES=250000..
+Finding unused cells or wires in module $paramod\synchronizer_debounce\DEBOUNCE_CYCLES=20000..
+Finding unused cells or wires in module \alu_8bit..
+Finding unused cells or wires in module \edureg8_chip..
+Finding unused cells or wires in module \instruction_decoder..
+Finding unused cells or wires in module \instruction_fsm..
+Finding unused cells or wires in module \register_file_8x8..
+Finding unused cells or wires in module \writeback_unit..
+Removed 1 unused cells and 3 unused wires.
+<suppressed ~4 debug messages>
+
+13.13.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\display_controller\BLINK_CYCLES=250000.
+Optimizing module $paramod\edureg8_top\DEBOUNCE_CYCLES=20000\BLINK_CYCLES=250000.
+Optimizing module $paramod\synchronizer_debounce\DEBOUNCE_CYCLES=20000.
+Optimizing module alu_8bit.
+Optimizing module edureg8_chip.
+Optimizing module instruction_decoder.
+Optimizing module instruction_fsm.
+Optimizing module register_file_8x8.
+Optimizing module writeback_unit.
+
+13.13.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+13.13.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module $paramod\display_controller\BLINK_CYCLES=250000..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module $paramod\edureg8_top\DEBOUNCE_CYCLES=20000\BLINK_CYCLES=250000..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module $paramod\synchronizer_debounce\DEBOUNCE_CYCLES=20000..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \alu_8bit..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \edureg8_chip..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \instruction_decoder..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \instruction_fsm..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \register_file_8x8..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \writeback_unit..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~58 debug messages>
+
+13.13.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module $paramod\display_controller\BLINK_CYCLES=250000.
+  Optimizing cells in module $paramod\edureg8_top\DEBOUNCE_CYCLES=20000\BLINK_CYCLES=250000.
+  Optimizing cells in module $paramod\synchronizer_debounce\DEBOUNCE_CYCLES=20000.
+  Optimizing cells in module \alu_8bit.
+  Optimizing cells in module \edureg8_chip.
+  Optimizing cells in module \instruction_decoder.
+  Optimizing cells in module \instruction_fsm.
+  Optimizing cells in module \register_file_8x8.
+  Optimizing cells in module \writeback_unit.
+Performed a total of 0 changes.
+
+13.13.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod\display_controller\BLINK_CYCLES=250000'.
+Finding identical cells in module `$paramod\edureg8_top\DEBOUNCE_CYCLES=20000\BLINK_CYCLES=250000'.
+Finding identical cells in module `$paramod\synchronizer_debounce\DEBOUNCE_CYCLES=20000'.
+Finding identical cells in module `\alu_8bit'.
+Finding identical cells in module `\edureg8_chip'.
+Finding identical cells in module `\instruction_decoder'.
+Finding identical cells in module `\instruction_fsm'.
+Finding identical cells in module `\register_file_8x8'.
+Finding identical cells in module `\writeback_unit'.
+Removed a total of 0 cells.
+
+13.13.13. Executing OPT_RMDFF pass (remove dff with constant values).
+
+13.13.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod\display_controller\BLINK_CYCLES=250000..
+Finding unused cells or wires in module $paramod\edureg8_top\DEBOUNCE_CYCLES=20000\BLINK_CYCLES=250000..
+Finding unused cells or wires in module $paramod\synchronizer_debounce\DEBOUNCE_CYCLES=20000..
+Finding unused cells or wires in module \alu_8bit..
+Finding unused cells or wires in module \edureg8_chip..
+Finding unused cells or wires in module \instruction_decoder..
+Finding unused cells or wires in module \instruction_fsm..
+Finding unused cells or wires in module \register_file_8x8..
+Finding unused cells or wires in module \writeback_unit..
+
+13.13.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\display_controller\BLINK_CYCLES=250000.
+Optimizing module $paramod\edureg8_top\DEBOUNCE_CYCLES=20000\BLINK_CYCLES=250000.
+Optimizing module $paramod\synchronizer_debounce\DEBOUNCE_CYCLES=20000.
+Optimizing module alu_8bit.
+Optimizing module edureg8_chip.
+Optimizing module instruction_decoder.
+Optimizing module instruction_fsm.
+Optimizing module register_file_8x8.
+Optimizing module writeback_unit.
+
+13.13.16. Finished OPT passes. (There is nothing left to do.)
+
+13.14. Executing OPT pass (performing simple optimizations).
+
+13.14.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\display_controller\BLINK_CYCLES=250000.
+Optimizing module $paramod\edureg8_top\DEBOUNCE_CYCLES=20000\BLINK_CYCLES=250000.
+Optimizing module $paramod\synchronizer_debounce\DEBOUNCE_CYCLES=20000.
+Optimizing module alu_8bit.
+Optimizing module edureg8_chip.
+Optimizing module instruction_decoder.
+Optimizing module instruction_fsm.
+Optimizing module register_file_8x8.
+Optimizing module writeback_unit.
+
+13.14.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod\display_controller\BLINK_CYCLES=250000'.
+Finding identical cells in module `$paramod\edureg8_top\DEBOUNCE_CYCLES=20000\BLINK_CYCLES=250000'.
+Finding identical cells in module `$paramod\synchronizer_debounce\DEBOUNCE_CYCLES=20000'.
+Finding identical cells in module `\alu_8bit'.
+Finding identical cells in module `\edureg8_chip'.
+Finding identical cells in module `\instruction_decoder'.
+Finding identical cells in module `\instruction_fsm'.
+Finding identical cells in module `\register_file_8x8'.
+Finding identical cells in module `\writeback_unit'.
+Removed a total of 0 cells.
+
+13.14.3. Executing OPT_RMDFF pass (remove dff with constant values).
+
+13.14.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod\display_controller\BLINK_CYCLES=250000..
+Finding unused cells or wires in module $paramod\edureg8_top\DEBOUNCE_CYCLES=20000\BLINK_CYCLES=250000..
+Finding unused cells or wires in module $paramod\synchronizer_debounce\DEBOUNCE_CYCLES=20000..
+Finding unused cells or wires in module \alu_8bit..
+Finding unused cells or wires in module \edureg8_chip..
+Finding unused cells or wires in module \instruction_decoder..
+Finding unused cells or wires in module \instruction_fsm..
+Finding unused cells or wires in module \register_file_8x8..
+Finding unused cells or wires in module \writeback_unit..
+
+13.14.5. Finished fast OPT passes.
+
+13.15. Executing MEMORY pass.
+
+13.15.1. Executing MEMORY_DFF pass (merging $dff cells to $memrd and $memwr).
+
+13.15.2. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod\display_controller\BLINK_CYCLES=250000..
+Finding unused cells or wires in module $paramod\edureg8_top\DEBOUNCE_CYCLES=20000\BLINK_CYCLES=250000..
+Finding unused cells or wires in module $paramod\synchronizer_debounce\DEBOUNCE_CYCLES=20000..
+Finding unused cells or wires in module \alu_8bit..
+Finding unused cells or wires in module \edureg8_chip..
+Finding unused cells or wires in module \instruction_decoder..
+Finding unused cells or wires in module \instruction_fsm..
+Finding unused cells or wires in module \register_file_8x8..
+Finding unused cells or wires in module \writeback_unit..
+
+13.15.3. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+
+13.15.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod\display_controller\BLINK_CYCLES=250000..
+Finding unused cells or wires in module $paramod\edureg8_top\DEBOUNCE_CYCLES=20000\BLINK_CYCLES=250000..
+Finding unused cells or wires in module $paramod\synchronizer_debounce\DEBOUNCE_CYCLES=20000..
+Finding unused cells or wires in module \alu_8bit..
+Finding unused cells or wires in module \edureg8_chip..
+Finding unused cells or wires in module \instruction_decoder..
+Finding unused cells or wires in module \instruction_fsm..
+Finding unused cells or wires in module \register_file_8x8..
+Finding unused cells or wires in module \writeback_unit..
+
+13.15.5. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+13.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod\display_controller\BLINK_CYCLES=250000..
+Finding unused cells or wires in module $paramod\edureg8_top\DEBOUNCE_CYCLES=20000\BLINK_CYCLES=250000..
+Finding unused cells or wires in module $paramod\synchronizer_debounce\DEBOUNCE_CYCLES=20000..
+Finding unused cells or wires in module \alu_8bit..
+Finding unused cells or wires in module \edureg8_chip..
+Finding unused cells or wires in module \instruction_decoder..
+Finding unused cells or wires in module \instruction_fsm..
+Finding unused cells or wires in module \register_file_8x8..
+Finding unused cells or wires in module \writeback_unit..
+
+13.17. Executing OPT pass (performing simple optimizations).
+
+13.17.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\display_controller\BLINK_CYCLES=250000.
+<suppressed ~10 debug messages>
+Optimizing module $paramod\edureg8_top\DEBOUNCE_CYCLES=20000\BLINK_CYCLES=250000.
+Optimizing module $paramod\synchronizer_debounce\DEBOUNCE_CYCLES=20000.
+Optimizing module alu_8bit.
+<suppressed ~4 debug messages>
+Optimizing module edureg8_chip.
+Optimizing module instruction_decoder.
+<suppressed ~14 debug messages>
+Optimizing module instruction_fsm.
+<suppressed ~2 debug messages>
+Optimizing module register_file_8x8.
+<suppressed ~10 debug messages>
+Optimizing module writeback_unit.
+
+13.17.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod\display_controller\BLINK_CYCLES=250000'.
+Finding identical cells in module `$paramod\edureg8_top\DEBOUNCE_CYCLES=20000\BLINK_CYCLES=250000'.
+Finding identical cells in module `$paramod\synchronizer_debounce\DEBOUNCE_CYCLES=20000'.
+Finding identical cells in module `\alu_8bit'.
+Finding identical cells in module `\edureg8_chip'.
+Finding identical cells in module `\instruction_decoder'.
+Finding identical cells in module `\instruction_fsm'.
+Finding identical cells in module `\register_file_8x8'.
+Finding identical cells in module `\writeback_unit'.
+Removed a total of 0 cells.
+
+13.17.3. Executing OPT_RMDFF pass (remove dff with constant values).
+
+13.17.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod\display_controller\BLINK_CYCLES=250000..
+Finding unused cells or wires in module $paramod\edureg8_top\DEBOUNCE_CYCLES=20000\BLINK_CYCLES=250000..
+Finding unused cells or wires in module $paramod\synchronizer_debounce\DEBOUNCE_CYCLES=20000..
+Finding unused cells or wires in module \alu_8bit..
+Finding unused cells or wires in module \edureg8_chip..
+Finding unused cells or wires in module \instruction_decoder..
+Finding unused cells or wires in module \instruction_fsm..
+Finding unused cells or wires in module \register_file_8x8..
+Finding unused cells or wires in module \writeback_unit..
+Removed 7 unused cells and 11 unused wires.
+<suppressed ~11 debug messages>
+
+13.17.5. Finished fast OPT passes.
+
+13.18. Executing MEMORY_MAP pass (converting $mem cells to logic and flip-flops).
+
+13.19. Executing OPT pass (performing simple optimizations).
+
+13.19.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\display_controller\BLINK_CYCLES=250000.
+Optimizing module $paramod\edureg8_top\DEBOUNCE_CYCLES=20000\BLINK_CYCLES=250000.
+Optimizing module $paramod\synchronizer_debounce\DEBOUNCE_CYCLES=20000.
+Optimizing module alu_8bit.
+Optimizing module edureg8_chip.
+Optimizing module instruction_decoder.
+Optimizing module instruction_fsm.
+Optimizing module register_file_8x8.
+Optimizing module writeback_unit.
+
+13.19.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod\display_controller\BLINK_CYCLES=250000'.
+Finding identical cells in module `$paramod\edureg8_top\DEBOUNCE_CYCLES=20000\BLINK_CYCLES=250000'.
+Finding identical cells in module `$paramod\synchronizer_debounce\DEBOUNCE_CYCLES=20000'.
+Finding identical cells in module `\alu_8bit'.
+Finding identical cells in module `\edureg8_chip'.
+Finding identical cells in module `\instruction_decoder'.
+Finding identical cells in module `\instruction_fsm'.
+Finding identical cells in module `\register_file_8x8'.
+Finding identical cells in module `\writeback_unit'.
+Removed a total of 0 cells.
+
+13.19.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module $paramod\display_controller\BLINK_CYCLES=250000..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module $paramod\edureg8_top\DEBOUNCE_CYCLES=20000\BLINK_CYCLES=250000..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module $paramod\synchronizer_debounce\DEBOUNCE_CYCLES=20000..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \alu_8bit..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \edureg8_chip..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \instruction_decoder..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \instruction_fsm..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \register_file_8x8..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \writeback_unit..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~44 debug messages>
+
+13.19.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module $paramod\display_controller\BLINK_CYCLES=250000.
+  Optimizing cells in module $paramod\edureg8_top\DEBOUNCE_CYCLES=20000\BLINK_CYCLES=250000.
+  Optimizing cells in module $paramod\synchronizer_debounce\DEBOUNCE_CYCLES=20000.
+  Optimizing cells in module \alu_8bit.
+  Optimizing cells in module \edureg8_chip.
+  Optimizing cells in module \instruction_decoder.
+    New input vector for $reduce_or cell $auto$opt_reduce.cc:126:opt_mux$845: { \is_clr $procmux$606_CMP [0] $procmux$606_CMP [1] $procmux$606_CMP [2] $procmux$606_CMP [3] $procmux$606_CMP [4] $procmux$607_CMP [0] $procmux$607_CMP [1] $procmux$607_CMP [2] $procmux$607_CMP [3] $procmux$607_CMP [4] $procmux$608_CMP $procmux$609_CMP }
+    New input vector for $reduce_or cell $auto$opt_reduce.cc:126:opt_mux$843: { \is_clr $procmux$606_CMP [0] $procmux$606_CMP [1] $procmux$606_CMP [2] $procmux$606_CMP [3] $procmux$606_CMP [4] $procmux$605_CMP $procmux$607_CMP [0] $procmux$607_CMP [1] $procmux$607_CMP [2] $procmux$607_CMP [3] $procmux$607_CMP [4] $procmux$608_CMP $procmux$609_CMP $procmux$610_CMP }
+    New input vector for $reduce_or cell $auto$opt_reduce.cc:126:opt_mux$841: { \is_clr $procmux$606_CMP [0] $procmux$606_CMP [1] $procmux$606_CMP [2] $procmux$606_CMP [3] $procmux$606_CMP [4] $procmux$604_CMP $procmux$605_CMP $procmux$607_CMP [0] $procmux$607_CMP [1] $procmux$607_CMP [2] $procmux$607_CMP [3] $procmux$607_CMP [4] $procmux$608_CMP $procmux$610_CMP }
+    New input vector for $reduce_or cell $auto$opt_reduce.cc:126:opt_mux$833: { \is_clr $procmux$606_CMP [0] $procmux$606_CMP [1] $procmux$606_CMP [2] $procmux$606_CMP [3] $procmux$606_CMP [4] $procmux$604_CMP $procmux$608_CMP $procmux$609_CMP $procmux$610_CMP }
+    New input vector for $reduce_or cell $auto$opt_reduce.cc:126:opt_mux$831: { \is_clr $procmux$606_CMP [0] $procmux$606_CMP [1] $procmux$606_CMP [2] $procmux$606_CMP [3] $procmux$606_CMP [4] $procmux$604_CMP $procmux$607_CMP [0] $procmux$607_CMP [1] $procmux$607_CMP [2] $procmux$607_CMP [3] $procmux$607_CMP [4] $procmux$608_CMP $procmux$609_CMP $procmux$610_CMP }
+    New input vector for $reduce_or cell $auto$opt_reduce.cc:126:opt_mux$829: { \is_clr $procmux$606_CMP [0] $procmux$606_CMP [1] $procmux$606_CMP [2] $procmux$606_CMP [3] $procmux$606_CMP [4] $procmux$604_CMP $procmux$605_CMP $procmux$607_CMP [0] $procmux$607_CMP [1] $procmux$607_CMP [2] $procmux$607_CMP [3] $procmux$607_CMP [4] $procmux$608_CMP $procmux$609_CMP }
+  Optimizing cells in module \instruction_decoder.
+  Optimizing cells in module \instruction_fsm.
+    Consolidated identical input bits for $mux cell $procmux$323:
+      Old ports: A=2'01, B=2'11, Y=$3\step_done[4:0]
+      New ports: A=1'0, B=1'1, Y=$3\step_done[4:0] [1]
+      New connections: $3\step_done[4:0] [0] = 1'1
+    Consolidated identical input bits for $mux cell $procmux$381:
+      Old ports: A=4'1000, B=4'0000, Y=$16\next_state[3:0]
+      New ports: A=1'1, B=1'0, Y=$16\next_state[3:0] [3]
+      New connections: $16\next_state[3:0] [2:0] = 3'000
+    Consolidated identical input bits for $mux cell $procmux$388:
+      Old ports: A=4'0111, B={ 1'0 \opcode_next_state }, Y=$15\next_state[3:0]
+      New ports: A=3'111, B=\opcode_next_state, Y=$15\next_state[3:0] [2:0]
+      New connections: $15\next_state[3:0] [3] = 1'0
+    Consolidated identical input bits for $mux cell $procmux$419:
+      Old ports: A=2'10, B=2'00, Y=$12\next_state[3:0]
+      New ports: A=1'1, B=1'0, Y=$12\next_state[3:0] [1]
+      New connections: $12\next_state[3:0] [0] = 1'0
+    Consolidated identical input bits for $mux cell $procmux$462:
+      Old ports: A=3'110, B=3'011, Y=$6\next_state[3:0]
+      New ports: A=2'10, B=2'01, Y={ $6\next_state[3:0] [2] $6\next_state[3:0] [0] }
+      New connections: $6\next_state[3:0] [1] = 1'1
+    Consolidated identical input bits for $mux cell $procmux$578:
+      Old ports: A=4'0000, B={ 1'0 \opcode_next_state }, Y=$2\next_state[3:0]
+      New ports: A=3'000, B=\opcode_next_state, Y=$2\next_state[3:0] [2:0]
+      New connections: $2\next_state[3:0] [3] = 1'0
+  Optimizing cells in module \instruction_fsm.
+    Consolidated identical input bits for $mux cell $procmux$336:
+      Old ports: A={ 1'0 $3\step_done[4:0] }, B=3'111, Y=$2\step_done[4:0]
+      New ports: A={ 1'0 $3\step_done[4:0] [1] }, B=2'11, Y=$2\step_done[4:0] [2:1]
+      New connections: $2\step_done[4:0] [0] = 1'1
+    Consolidated identical input bits for $mux cell $procmux$436:
+      Old ports: A={ 2'01 $12\next_state[3:0] }, B=4'1000, Y=$11\next_state[3:0]
+      New ports: A={ 2'01 $12\next_state[3:0] [1] }, B=3'100, Y=$11\next_state[3:0] [3:1]
+      New connections: $11\next_state[3:0] [0] = 1'0
+    Consolidated identical input bits for $mux cell $procmux$530:
+      Old ports: A=$6\next_state[3:0], B=3'010, Y=$5\next_state[3:0]
+      New ports: A={ $6\next_state[3:0] [2] $6\next_state[3:0] [0] }, B=2'00, Y={ $5\next_state[3:0] [2] $5\next_state[3:0] [0] }
+      New connections: $5\next_state[3:0] [1] = 1'1
+  Optimizing cells in module \instruction_fsm.
+  Optimizing cells in module \register_file_8x8.
+  Optimizing cells in module \writeback_unit.
+Performed a total of 15 changes.
+
+13.19.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod\display_controller\BLINK_CYCLES=250000'.
+Finding identical cells in module `$paramod\edureg8_top\DEBOUNCE_CYCLES=20000\BLINK_CYCLES=250000'.
+Finding identical cells in module `$paramod\synchronizer_debounce\DEBOUNCE_CYCLES=20000'.
+Finding identical cells in module `\alu_8bit'.
+Finding identical cells in module `\edureg8_chip'.
+Finding identical cells in module `\instruction_decoder'.
+Finding identical cells in module `\instruction_fsm'.
+Finding identical cells in module `\register_file_8x8'.
+Finding identical cells in module `\writeback_unit'.
+Removed a total of 0 cells.
+
+13.19.6. Executing OPT_RMDFF pass (remove dff with constant values).
+
+13.19.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod\display_controller\BLINK_CYCLES=250000..
+Finding unused cells or wires in module $paramod\edureg8_top\DEBOUNCE_CYCLES=20000\BLINK_CYCLES=250000..
+Finding unused cells or wires in module $paramod\synchronizer_debounce\DEBOUNCE_CYCLES=20000..
+Finding unused cells or wires in module \alu_8bit..
+Finding unused cells or wires in module \edureg8_chip..
+Finding unused cells or wires in module \instruction_decoder..
+Finding unused cells or wires in module \instruction_fsm..
+Finding unused cells or wires in module \register_file_8x8..
+Finding unused cells or wires in module \writeback_unit..
+
+13.19.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\display_controller\BLINK_CYCLES=250000.
+Optimizing module $paramod\edureg8_top\DEBOUNCE_CYCLES=20000\BLINK_CYCLES=250000.
+Optimizing module $paramod\synchronizer_debounce\DEBOUNCE_CYCLES=20000.
+Optimizing module alu_8bit.
+Optimizing module edureg8_chip.
+Optimizing module instruction_decoder.
+Optimizing module instruction_fsm.
+<suppressed ~3 debug messages>
+Optimizing module register_file_8x8.
+Optimizing module writeback_unit.
+
+13.19.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+13.19.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module $paramod\display_controller\BLINK_CYCLES=250000..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module $paramod\edureg8_top\DEBOUNCE_CYCLES=20000\BLINK_CYCLES=250000..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module $paramod\synchronizer_debounce\DEBOUNCE_CYCLES=20000..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \alu_8bit..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \edureg8_chip..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \instruction_decoder..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \instruction_fsm..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \register_file_8x8..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \writeback_unit..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~44 debug messages>
+
+13.19.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module $paramod\display_controller\BLINK_CYCLES=250000.
+  Optimizing cells in module $paramod\edureg8_top\DEBOUNCE_CYCLES=20000\BLINK_CYCLES=250000.
+  Optimizing cells in module $paramod\synchronizer_debounce\DEBOUNCE_CYCLES=20000.
+  Optimizing cells in module \alu_8bit.
+  Optimizing cells in module \edureg8_chip.
+  Optimizing cells in module \instruction_decoder.
+  Optimizing cells in module \instruction_fsm.
+  Optimizing cells in module \register_file_8x8.
+  Optimizing cells in module \writeback_unit.
+Performed a total of 0 changes.
+
+13.19.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod\display_controller\BLINK_CYCLES=250000'.
+Finding identical cells in module `$paramod\edureg8_top\DEBOUNCE_CYCLES=20000\BLINK_CYCLES=250000'.
+Finding identical cells in module `$paramod\synchronizer_debounce\DEBOUNCE_CYCLES=20000'.
+Finding identical cells in module `\alu_8bit'.
+Finding identical cells in module `\edureg8_chip'.
+Finding identical cells in module `\instruction_decoder'.
+Finding identical cells in module `\instruction_fsm'.
+Finding identical cells in module `\register_file_8x8'.
+Finding identical cells in module `\writeback_unit'.
+Removed a total of 0 cells.
+
+13.19.13. Executing OPT_RMDFF pass (remove dff with constant values).
+
+13.19.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod\display_controller\BLINK_CYCLES=250000..
+Finding unused cells or wires in module $paramod\edureg8_top\DEBOUNCE_CYCLES=20000\BLINK_CYCLES=250000..
+Finding unused cells or wires in module $paramod\synchronizer_debounce\DEBOUNCE_CYCLES=20000..
+Finding unused cells or wires in module \alu_8bit..
+Finding unused cells or wires in module \edureg8_chip..
+Finding unused cells or wires in module \instruction_decoder..
+Finding unused cells or wires in module \instruction_fsm..
+Finding unused cells or wires in module \register_file_8x8..
+Finding unused cells or wires in module \writeback_unit..
+Removed 0 unused cells and 1 unused wires.
+<suppressed ~1 debug messages>
+
+13.19.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\display_controller\BLINK_CYCLES=250000.
+Optimizing module $paramod\edureg8_top\DEBOUNCE_CYCLES=20000\BLINK_CYCLES=250000.
+Optimizing module $paramod\synchronizer_debounce\DEBOUNCE_CYCLES=20000.
+Optimizing module alu_8bit.
+Optimizing module edureg8_chip.
+Optimizing module instruction_decoder.
+Optimizing module instruction_fsm.
+Optimizing module register_file_8x8.
+Optimizing module writeback_unit.
+
+13.19.16. Finished OPT passes. (There is nothing left to do.)
+
+13.20. Executing TECHMAP pass (map to technology primitives).
+
+13.20.1. Executing Verilog-2005 frontend: <techmap.v>
+Parsing Verilog input from `<techmap.v>' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `\$__div_mod_u'.
+Generating RTLIL representation for module `\$__div_mod'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_pmux'.
+Generating RTLIL representation for module `\_90_lut'.
+Successfully finished Verilog frontend.
+
+13.20.2. Continuing TECHMAP pass.
+Using extmapper simplemap for cells of type $not.
+Using extmapper simplemap for cells of type $mux.
+Using extmapper simplemap for cells of type $eq.
+Using extmapper simplemap for cells of type $ne.
+Using extmapper simplemap for cells of type $logic_and.
+Using extmapper simplemap for cells of type $xor.
+Using extmapper simplemap for cells of type $and.
+Using extmapper simplemap for cells of type $or.
+Using extmapper simplemap for cells of type $logic_not.
+Using template $paramod\_90_alu\A_SIGNED=0\B_SIGNED=0\A_WIDTH=8\B_WIDTH=8\Y_WIDTH=9 for cells of type $alu.
+Using extmapper simplemap for cells of type $reduce_or.
+Using template $paramod\_90_pmux\WIDTH=1\S_WIDTH=3 for cells of type $pmux.
+Using template $paramod\_90_pmux\WIDTH=8\S_WIDTH=9 for cells of type $pmux.
+Using extmapper simplemap for cells of type $pos.
+Using template $paramod\_90_lcu\WIDTH=9 for cells of type $lcu.
+Using extmapper simplemap for cells of type $logic_or.
+Using template $paramod\_90_pmux\WIDTH=5\S_WIDTH=5 for cells of type $pmux.
+Using template $paramod\_90_pmux\WIDTH=3\S_WIDTH=4 for cells of type $pmux.
+Using template $paramod\_90_pmux\WIDTH=4\S_WIDTH=9 for cells of type $pmux.
+Using template $paramod\_90_pmux\WIDTH=3\S_WIDTH=2 for cells of type $pmux.
+Using extmapper simplemap for cells of type $adff.
+Using template $paramod\_90_pmux\WIDTH=8\S_WIDTH=7 for cells of type $pmux.
+Using template $paramod\_90_alu\A_SIGNED=0\B_SIGNED=0\A_WIDTH=1\B_WIDTH=18\Y_WIDTH=18 for cells of type $alu.
+Using template $paramod\_90_alu\A_SIGNED=0\B_SIGNED=0\A_WIDTH=18\B_WIDTH=18\Y_WIDTH=18 for cells of type $alu.
+Using extmapper simplemap for cells of type $reduce_and.
+Using template $paramod\_90_lcu\WIDTH=18 for cells of type $lcu.
+Using template $paramod\_90_alu\A_SIGNED=0\B_SIGNED=0\A_WIDTH=1\B_WIDTH=15\Y_WIDTH=15 for cells of type $alu.
+Using template $paramod\_90_alu\A_SIGNED=0\B_SIGNED=0\A_WIDTH=15\B_WIDTH=15\Y_WIDTH=15 for cells of type $alu.
+Using template $paramod\_90_lcu\WIDTH=15 for cells of type $lcu.
+No more expansions possible.
+<suppressed ~1232 debug messages>
+
+13.21. Executing OPT pass (performing simple optimizations).
+
+13.21.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\display_controller\BLINK_CYCLES=250000.
+<suppressed ~182 debug messages>
+Optimizing module $paramod\edureg8_top\DEBOUNCE_CYCLES=20000\BLINK_CYCLES=250000.
+<suppressed ~11 debug messages>
+Optimizing module $paramod\synchronizer_debounce\DEBOUNCE_CYCLES=20000.
+<suppressed ~149 debug messages>
+Optimizing module alu_8bit.
+<suppressed ~66 debug messages>
+Optimizing module edureg8_chip.
+Optimizing module instruction_decoder.
+<suppressed ~28 debug messages>
+Optimizing module instruction_fsm.
+<suppressed ~181 debug messages>
+Optimizing module register_file_8x8.
+<suppressed ~91 debug messages>
+Optimizing module writeback_unit.
+
+13.21.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod\display_controller\BLINK_CYCLES=250000'.
+<suppressed ~60 debug messages>
+Finding identical cells in module `$paramod\edureg8_top\DEBOUNCE_CYCLES=20000\BLINK_CYCLES=250000'.
+Finding identical cells in module `$paramod\synchronizer_debounce\DEBOUNCE_CYCLES=20000'.
+<suppressed ~39 debug messages>
+Finding identical cells in module `\alu_8bit'.
+<suppressed ~174 debug messages>
+Finding identical cells in module `\edureg8_chip'.
+Finding identical cells in module `\instruction_decoder'.
+<suppressed ~258 debug messages>
+Finding identical cells in module `\instruction_fsm'.
+<suppressed ~282 debug messages>
+Finding identical cells in module `\register_file_8x8'.
+<suppressed ~111 debug messages>
+Finding identical cells in module `\writeback_unit'.
+Removed a total of 308 cells.
+
+13.21.3. Executing OPT_RMDFF pass (remove dff with constant values).
+
+13.21.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod\display_controller\BLINK_CYCLES=250000..
+Finding unused cells or wires in module $paramod\edureg8_top\DEBOUNCE_CYCLES=20000\BLINK_CYCLES=250000..
+Finding unused cells or wires in module $paramod\synchronizer_debounce\DEBOUNCE_CYCLES=20000..
+Finding unused cells or wires in module \alu_8bit..
+Finding unused cells or wires in module \edureg8_chip..
+Finding unused cells or wires in module \instruction_decoder..
+Finding unused cells or wires in module \instruction_fsm..
+Finding unused cells or wires in module \register_file_8x8..
+Finding unused cells or wires in module \writeback_unit..
+Removed 97 unused cells and 743 unused wires.
+<suppressed ~104 debug messages>
+
+13.21.5. Finished fast OPT passes.
+
+13.22. Executing HIERARCHY pass (managing design hierarchy).
+
+13.22.1. Analyzing design hierarchy..
+Top module:  \edureg8_chip
+Used module:     $paramod\edureg8_top\DEBOUNCE_CYCLES=20000\BLINK_CYCLES=250000
+Used module:         \alu_8bit
+Used module:         $paramod\synchronizer_debounce\DEBOUNCE_CYCLES=20000
+Used module:         \instruction_decoder
+Used module:         $paramod\display_controller\BLINK_CYCLES=250000
+Used module:         \instruction_fsm
+Used module:         \register_file_8x8
+Used module:         \writeback_unit
+
+13.22.2. Analyzing design hierarchy..
+Top module:  \edureg8_chip
+Used module:     $paramod\edureg8_top\DEBOUNCE_CYCLES=20000\BLINK_CYCLES=250000
+Used module:         \alu_8bit
+Used module:         $paramod\synchronizer_debounce\DEBOUNCE_CYCLES=20000
+Used module:         \instruction_decoder
+Used module:         $paramod\display_controller\BLINK_CYCLES=250000
+Used module:         \instruction_fsm
+Used module:         \register_file_8x8
+Used module:         \writeback_unit
+Removed 0 unused modules.
+
+13.23. Printing statistics.
+
+=== $paramod\display_controller\BLINK_CYCLES=250000 ===
+
+   Number of wires:                 57
+   Number of wire bits:            214
+   Number of public wires:           8
+   Number of public wire bits:      68
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                142
+     $_AND_                         60
+     $_DFF_PN0_                     19
+     $_MUX_                         19
+     $_NOT_                          3
+     $_OR_                          15
+     $_XOR_                         26
+
+=== $paramod\edureg8_top\DEBOUNCE_CYCLES=20000\BLINK_CYCLES=250000 ===
+
+   Number of wires:                 45
+   Number of wire bits:            133
+   Number of public wires:          41
+   Number of public wire bits:     125
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 20
+     $_MUX_                          8
+     $_NOT_                          1
+     $_OR_                           3
+     $_XOR_                          1
+     $paramod\display_controller\BLINK_CYCLES=250000      1
+     $paramod\synchronizer_debounce\DEBOUNCE_CYCLES=20000      1
+     alu_8bit                        1
+     instruction_decoder             1
+     instruction_fsm                 1
+     register_file_8x8               1
+     writeback_unit                  1
+
+=== $paramod\synchronizer_debounce\DEBOUNCE_CYCLES=20000 ===
+
+   Number of wires:                 51
+   Number of wire bits:            159
+   Number of public wires:          10
+   Number of public wire bits:      24
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                133
+     $_AND_                         49
+     $_DFF_PN0_                     19
+     $_MUX_                         32
+     $_NOT_                          3
+     $_OR_                           8
+     $_XOR_                         22
+
+=== alu_8bit ===
+
+   Number of wires:                132
+   Number of wire bits:            390
+   Number of public wires:          12
+   Number of public wire bits:      58
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                324
+     $_AND_                         97
+     $_MUX_                         26
+     $_NOT_                         34
+     $_OR_                         138
+     $_XOR_                         29
+
+=== edureg8_chip ===
+
+   Number of wires:                 21
+   Number of wire bits:             60
+   Number of public wires:          21
+   Number of public wire bits:      60
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 28
+     $paramod\edureg8_top\DEBOUNCE_CYCLES=20000\BLINK_CYCLES=250000      1
+     CDRI01                          1
+     INVR04                         26
+
+=== instruction_decoder ===
+
+   Number of wires:                 64
+   Number of wire bits:            137
+   Number of public wires:          10
+   Number of public wire bits:      13
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 95
+     $_NOT_                         22
+     $_OR_                          69
+     $_XOR_                          4
+
+=== instruction_fsm ===
+
+   Number of wires:                147
+   Number of wire bits:            347
+   Number of public wires:          31
+   Number of public wire bits:      71
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                265
+     $_AND_                         32
+     $_DFF_PN0_                     29
+     $_MUX_                         65
+     $_NOT_                         30
+     $_OR_                         101
+     $_XOR_                          8
+
+=== register_file_8x8 ===
+
+   Number of wires:                147
+   Number of wire bits:            546
+   Number of public wires:          18
+   Number of public wire bits:     108
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                517
+     $_AND_                        112
+     $_DFF_PN0_                     72
+     $_MUX_                        152
+     $_NOT_                         22
+     $_OR_                         150
+     $_XOR_                          9
+
+=== writeback_unit ===
+
+   Number of wires:                 33
+   Number of wire bits:             72
+   Number of public wires:          22
+   Number of public wire bits:      54
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 30
+     $_AND_                          5
+     $_DFF_PN0_                     11
+     $_MUX_                         11
+     $_NOT_                          3
+
+=== design hierarchy ===
+
+   edureg8_chip                      1
+     $paramod\edureg8_top\DEBOUNCE_CYCLES=20000\BLINK_CYCLES=250000      1
+       $paramod\display_controller\BLINK_CYCLES=250000      1
+       $paramod\synchronizer_debounce\DEBOUNCE_CYCLES=20000      1
+       alu_8bit                      1
+       instruction_decoder           1
+       instruction_fsm               1
+       register_file_8x8             1
+       writeback_unit                1
+
+   Number of wires:                697
+   Number of wire bits:           2058
+   Number of public wires:         173
+   Number of public wire bits:     581
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               1546
+     $_AND_                        355
+     $_DFF_PN0_                    150
+     $_MUX_                        313
+     $_NOT_                        118
+     $_OR_                         484
+     $_XOR_                         99
+     CDRI01                          1
+     INVR04                         26
+
+13.24. Executing CHECK pass (checking for obvious problems).
+checking module $paramod\display_controller\BLINK_CYCLES=250000..
+checking module $paramod\edureg8_top\DEBOUNCE_CYCLES=20000\BLINK_CYCLES=250000..
+checking module $paramod\synchronizer_debounce\DEBOUNCE_CYCLES=20000..
+checking module alu_8bit..
+checking module edureg8_chip..
+checking module instruction_decoder..
+checking module instruction_fsm..
+checking module register_file_8x8..
+checking module writeback_unit..
+found and reported 0 problems.
+
+14. Executing DFFLIBMAP pass (mapping DFF cells to sequential cells from liberty file).
+  cell DFFL11 (noninv, pins=4, area=6.67) is a direct match for cell type $_DFF_P_.
+  cell DFCL11 (noninv, pins=5, area=8.00) is a direct match for cell type $_DFF_PN0_.
+  cell DFPR11 (noninv, pins=5, area=8.40) is a direct match for cell type $_DFF_PN1_.
+  cell DFPC11 (noninv, pins=6, area=9.67) is a direct match for cell type $_DFFSR_PNN_.
+  create mapping for $_DFF_PP0_ from mapping for $_DFF_PN0_.
+  create mapping for $_DFF_PP1_ from mapping for $_DFF_PN1_.
+  create mapping for $_DFFSR_PPN_ from mapping for $_DFFSR_PNN_.
+  create mapping for $_DFFSR_PNP_ from mapping for $_DFFSR_PNN_.
+  create mapping for $_DFFSR_PPP_ from mapping for $_DFFSR_PNP_.
+  create mapping for $_DFF_N_ from mapping for $_DFF_P_.
+  create mapping for $_DFF_NN0_ from mapping for $_DFF_PN0_.
+  create mapping for $_DFF_NP0_ from mapping for $_DFF_NN0_.
+  create mapping for $_DFF_NN1_ from mapping for $_DFF_NN0_.
+  create mapping for $_DFF_NP1_ from mapping for $_DFF_NN1_.
+  create mapping for $_DFFSR_NNN_ from mapping for $_DFFSR_PNN_.
+  create mapping for $_DFFSR_NPN_ from mapping for $_DFFSR_NNN_.
+  create mapping for $_DFFSR_NNP_ from mapping for $_DFFSR_NNN_.
+  create mapping for $_DFFSR_NPP_ from mapping for $_DFFSR_NNP_.
+  final dff cell mappings:
+    DFFL11 _DFF_N_ (.C(~C), .D( D), .Q( Q), .QB(~Q));
+    DFFL11 _DFF_P_ (.C( C), .D( D), .Q( Q), .QB(~Q));
+    DFCL11 _DFF_NN0_ (.C(~C), .CLRB( R), .D( D), .Q( Q), .QB(~Q));
+    DFCL11 _DFF_NN1_ (.C(~C), .CLRB( R), .D(~D), .Q(~Q), .QB( Q));
+    DFCL11 _DFF_NP0_ (.C(~C), .CLRB(~R), .D( D), .Q( Q), .QB(~Q));
+    DFCL11 _DFF_NP1_ (.C(~C), .CLRB(~R), .D(~D), .Q(~Q), .QB( Q));
+    DFCL11 _DFF_PN0_ (.C( C), .CLRB( R), .D( D), .Q( Q), .QB(~Q));
+    DFPR11 _DFF_PN1_ (.C( C), .D( D), .PRB( R), .Q( Q), .QB(~Q));
+    DFCL11 _DFF_PP0_ (.C( C), .CLRB(~R), .D( D), .Q( Q), .QB(~Q));
+    DFPR11 _DFF_PP1_ (.C( C), .D( D), .PRB(~R), .Q( Q), .QB(~Q));
+    DFPC11 _DFFSR_NNN_ (.C(~C), .CLRB( R), .D( D), .PRB( S), .Q( Q), .QB(~Q));
+    DFPC11 _DFFSR_NNP_ (.C(~C), .CLRB(~R), .D( D), .PRB( S), .Q( Q), .QB(~Q));
+    DFPC11 _DFFSR_NPN_ (.C(~C), .CLRB( R), .D( D), .PRB(~S), .Q( Q), .QB(~Q));
+    DFPC11 _DFFSR_NPP_ (.C(~C), .CLRB(~R), .D( D), .PRB(~S), .Q( Q), .QB(~Q));
+    DFPC11 _DFFSR_PNN_ (.C( C), .CLRB( R), .D( D), .PRB( S), .Q( Q), .QB(~Q));
+    DFPC11 _DFFSR_PNP_ (.C( C), .CLRB(~R), .D( D), .PRB( S), .Q( Q), .QB(~Q));
+    DFPC11 _DFFSR_PPN_ (.C( C), .CLRB( R), .D( D), .PRB(~S), .Q( Q), .QB(~Q));
+    DFPC11 _DFFSR_PPP_ (.C( C), .CLRB(~R), .D( D), .PRB(~S), .Q( Q), .QB(~Q));
+Mapping DFF cells in module `$paramod\display_controller\BLINK_CYCLES=250000':
+  mapped 19 $_DFF_PN0_ cells to \DFCL11 cells.
+Mapping DFF cells in module `$paramod\edureg8_top\DEBOUNCE_CYCLES=20000\BLINK_CYCLES=250000':
+Mapping DFF cells in module `$paramod\synchronizer_debounce\DEBOUNCE_CYCLES=20000':
+  mapped 19 $_DFF_PN0_ cells to \DFCL11 cells.
+Mapping DFF cells in module `\alu_8bit':
+Mapping DFF cells in module `\edureg8_chip':
+Mapping DFF cells in module `\instruction_decoder':
+Mapping DFF cells in module `\instruction_fsm':
+  mapped 29 $_DFF_PN0_ cells to \DFCL11 cells.
+Mapping DFF cells in module `\register_file_8x8':
+  mapped 72 $_DFF_PN0_ cells to \DFCL11 cells.
+Mapping DFF cells in module `\writeback_unit':
+  mapped 11 $_DFF_PN0_ cells to \DFCL11 cells.
+
+15. Executing ABC pass (technology mapping using ABC).
+
+15.1. Extracting gate netlist of module `$paramod\display_controller\BLINK_CYCLES=250000' to `<abc-temp-dir>/input.blif'..
+Extracted 123 gates and 155 wires to a netlist network with 30 inputs and 24 outputs.
+
+15.1.1. Executing ABC.
+Running ABC command: <yosys-exe-dir>/yosys-abc -s -f <abc-temp-dir>/abc.script 2>&1
+ABC: ABC command line: "source <abc-temp-dir>/abc.script".
+ABC: 
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_lib -w /labroot/pdk_c1d_overlay/sclc1d/libs.ref/digital_c1d/lib/c1d_core_typ.lib 
+ABC: Parsing finished successfully.  Parsing time =     0.01 sec
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "DFCL11".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "DFFL11".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "DFPC11".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "DFPR11".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "LTCH11".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "LTCL11".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "LTPC11".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "LTPR11".
+ABC: Scl_LibertyReadGenlib() skipped cell "DEC24H" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "DEC24L" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "TBUF01".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "TINV01".
+ABC: Library "c1d_core_typ" from "/labroot/pdk_c1d_overlay/sclc1d/libs.ref/digital_c1d/lib/c1d_core_typ.lib" has 51 cells (10 skipped: 8 seq; 2 tri-state; 0 no func; 2 dont_use).  Time =     0.01 sec
+ABC: Memory =    1.32 MB. Time =     0.01 sec
+ABC: Warning: Detected 3 multi-output gates (for example, "CDRI02").
+ABC: + strash 
+ABC: + ifraig 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + retime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+15.1.2. Re-integrating ABC results.
+ABC RESULTS:            ADNR01 cells:        9
+ABC RESULTS:            AND201 cells:        9
+ABC RESULTS:            AND301 cells:        1
+ABC RESULTS:            AND401 cells:        3
+ABC RESULTS:            AND501 cells:        1
+ABC RESULTS:            AND601 cells:        2
+ABC RESULTS:            INVR01 cells:        8
+ABC RESULTS:            MX2101 cells:        1
+ABC RESULTS:            NND300 cells:        1
+ABC RESULTS:            NOR200 cells:       15
+ABC RESULTS:            NOR300 cells:       15
+ABC RESULTS:            OR4101 cells:        2
+ABC RESULTS:            ORND01 cells:        1
+ABC RESULTS:            XNR201 cells:        1
+ABC RESULTS:        internal signals:      101
+ABC RESULTS:           input signals:       30
+ABC RESULTS:          output signals:       24
+Removing temp directory.
+
+15.2. Extracting gate netlist of module `$paramod\edureg8_top\DEBOUNCE_CYCLES=20000\BLINK_CYCLES=250000' to `<abc-temp-dir>/input.blif'..
+Extracted 13 gates and 34 wires to a netlist network with 20 inputs and 9 outputs.
+
+15.2.1. Executing ABC.
+Running ABC command: <yosys-exe-dir>/yosys-abc -s -f <abc-temp-dir>/abc.script 2>&1
+ABC: ABC command line: "source <abc-temp-dir>/abc.script".
+ABC: 
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_lib -w /labroot/pdk_c1d_overlay/sclc1d/libs.ref/digital_c1d/lib/c1d_core_typ.lib 
+ABC: Parsing finished successfully.  Parsing time =     0.01 sec
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "DFCL11".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "DFFL11".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "DFPC11".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "DFPR11".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "LTCH11".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "LTCL11".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "LTPC11".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "LTPR11".
+ABC: Scl_LibertyReadGenlib() skipped cell "DEC24H" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "DEC24L" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "TBUF01".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "TINV01".
+ABC: Library "c1d_core_typ" from "/labroot/pdk_c1d_overlay/sclc1d/libs.ref/digital_c1d/lib/c1d_core_typ.lib" has 51 cells (10 skipped: 8 seq; 2 tri-state; 0 no func; 2 dont_use).  Time =     0.01 sec
+ABC: Memory =    1.32 MB. Time =     0.01 sec
+ABC: Warning: Detected 3 multi-output gates (for example, "CDRI02").
+ABC: + strash 
+ABC: + ifraig 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + retime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+15.2.2. Re-integrating ABC results.
+ABC RESULTS:            INVR01 cells:        2
+ABC RESULTS:            MX2101 cells:        8
+ABC RESULTS:            OR4101 cells:        1
+ABC RESULTS:        internal signals:        5
+ABC RESULTS:           input signals:       20
+ABC RESULTS:          output signals:        9
+Removing temp directory.
+
+15.3. Extracting gate netlist of module `$paramod\synchronizer_debounce\DEBOUNCE_CYCLES=20000' to `<abc-temp-dir>/input.blif'..
+Extracted 114 gates and 135 wires to a netlist network with 19 inputs and 17 outputs.
+
+15.3.1. Executing ABC.
+Running ABC command: <yosys-exe-dir>/yosys-abc -s -f <abc-temp-dir>/abc.script 2>&1
+ABC: ABC command line: "source <abc-temp-dir>/abc.script".
+ABC: 
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_lib -w /labroot/pdk_c1d_overlay/sclc1d/libs.ref/digital_c1d/lib/c1d_core_typ.lib 
+ABC: Parsing finished successfully.  Parsing time =     0.01 sec
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "DFCL11".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "DFFL11".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "DFPC11".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "DFPR11".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "LTCH11".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "LTCL11".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "LTPC11".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "LTPR11".
+ABC: Scl_LibertyReadGenlib() skipped cell "DEC24H" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "DEC24L" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "TBUF01".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "TINV01".
+ABC: Library "c1d_core_typ" from "/labroot/pdk_c1d_overlay/sclc1d/libs.ref/digital_c1d/lib/c1d_core_typ.lib" has 51 cells (10 skipped: 8 seq; 2 tri-state; 0 no func; 2 dont_use).  Time =     0.01 sec
+ABC: Memory =    1.32 MB. Time =     0.01 sec
+ABC: Warning: Detected 3 multi-output gates (for example, "CDRI02").
+ABC: + strash 
+ABC: + ifraig 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + retime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+15.3.2. Re-integrating ABC results.
+ABC RESULTS:            ADNR01 cells:        7
+ABC RESULTS:            AND201 cells:        4
+ABC RESULTS:            AND301 cells:        3
+ABC RESULTS:            AND401 cells:        1
+ABC RESULTS:            AND501 cells:        2
+ABC RESULTS:            INVR01 cells:        1
+ABC RESULTS:            MX2101 cells:        1
+ABC RESULTS:            NND300 cells:        1
+ABC RESULTS:            NOR200 cells:       10
+ABC RESULTS:            NOR300 cells:        8
+ABC RESULTS:            OR2101 cells:        2
+ABC RESULTS:            OR4101 cells:        1
+ABC RESULTS:            ORND01 cells:        1
+ABC RESULTS:            XNR201 cells:        5
+ABC RESULTS:            XOR201 cells:        1
+ABC RESULTS:        internal signals:       99
+ABC RESULTS:           input signals:       19
+ABC RESULTS:          output signals:       17
+Removing temp directory.
+
+15.4. Extracting gate netlist of module `\alu_8bit' to `<abc-temp-dir>/input.blif'..
+Extracted 324 gates and 346 wires to a netlist network with 20 inputs and 11 outputs.
+
+15.4.1. Executing ABC.
+Running ABC command: <yosys-exe-dir>/yosys-abc -s -f <abc-temp-dir>/abc.script 2>&1
+ABC: ABC command line: "source <abc-temp-dir>/abc.script".
+ABC: 
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_lib -w /labroot/pdk_c1d_overlay/sclc1d/libs.ref/digital_c1d/lib/c1d_core_typ.lib 
+ABC: Parsing finished successfully.  Parsing time =     0.01 sec
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "DFCL11".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "DFFL11".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "DFPC11".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "DFPR11".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "LTCH11".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "LTCL11".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "LTPC11".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "LTPR11".
+ABC: Scl_LibertyReadGenlib() skipped cell "DEC24H" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "DEC24L" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "TBUF01".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "TINV01".
+ABC: Library "c1d_core_typ" from "/labroot/pdk_c1d_overlay/sclc1d/libs.ref/digital_c1d/lib/c1d_core_typ.lib" has 51 cells (10 skipped: 8 seq; 2 tri-state; 0 no func; 2 dont_use).  Time =     0.01 sec
+ABC: Memory =    1.32 MB. Time =     0.01 sec
+ABC: Warning: Detected 3 multi-output gates (for example, "CDRI02").
+ABC: + strash 
+ABC: + ifraig 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + retime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+15.4.2. Re-integrating ABC results.
+ABC RESULTS:            ADNR01 cells:       19
+ABC RESULTS:            ADOR16 cells:        8
+ABC RESULTS:            AND201 cells:       13
+ABC RESULTS:            AND401 cells:        1
+ABC RESULTS:            INVR01 cells:        9
+ABC RESULTS:            MX201B cells:        1
+ABC RESULTS:            MX2101 cells:       13
+ABC RESULTS:            NND201 cells:       20
+ABC RESULTS:            NND300 cells:        3
+ABC RESULTS:            NOR200 cells:       38
+ABC RESULTS:            NOR300 cells:       10
+ABC RESULTS:            NOR501 cells:        1
+ABC RESULTS:            OR2101 cells:        4
+ABC RESULTS:            OR3101 cells:        1
+ABC RESULTS:            OR4101 cells:        4
+ABC RESULTS:            ORND01 cells:       12
+ABC RESULTS:            XNR201 cells:       12
+ABC RESULTS:            XOR201 cells:        1
+ABC RESULTS:        internal signals:      315
+ABC RESULTS:           input signals:       20
+ABC RESULTS:          output signals:       11
+Removing temp directory.
+
+15.5. Extracting gate netlist of module `\edureg8_chip' to `<abc-temp-dir>/input.blif'..
+Extracted 0 gates and 0 wires to a netlist network with 0 inputs and 0 outputs.
+Don't call ABC as there is nothing to map.
+Removing temp directory.
+
+15.6. Extracting gate netlist of module `\instruction_decoder' to `<abc-temp-dir>/input.blif'..
+Extracted 95 gates and 100 wires to a netlist network with 4 inputs and 8 outputs.
+
+15.6.1. Executing ABC.
+Running ABC command: <yosys-exe-dir>/yosys-abc -s -f <abc-temp-dir>/abc.script 2>&1
+ABC: ABC command line: "source <abc-temp-dir>/abc.script".
+ABC: 
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_lib -w /labroot/pdk_c1d_overlay/sclc1d/libs.ref/digital_c1d/lib/c1d_core_typ.lib 
+ABC: Parsing finished successfully.  Parsing time =     0.01 sec
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "DFCL11".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "DFFL11".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "DFPC11".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "DFPR11".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "LTCH11".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "LTCL11".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "LTPC11".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "LTPR11".
+ABC: Scl_LibertyReadGenlib() skipped cell "DEC24H" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "DEC24L" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "TBUF01".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "TINV01".
+ABC: Library "c1d_core_typ" from "/labroot/pdk_c1d_overlay/sclc1d/libs.ref/digital_c1d/lib/c1d_core_typ.lib" has 51 cells (10 skipped: 8 seq; 2 tri-state; 0 no func; 2 dont_use).  Time =     0.01 sec
+ABC: Memory =    1.32 MB. Time =     0.01 sec
+ABC: Warning: Detected 3 multi-output gates (for example, "CDRI02").
+ABC: + strash 
+ABC: + ifraig 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + retime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+15.6.2. Re-integrating ABC results.
+ABC RESULTS:            ADNR01 cells:        2
+ABC RESULTS:            INVR01 cells:        2
+ABC RESULTS:            NND201 cells:        2
+ABC RESULTS:            NOR200 cells:        2
+ABC RESULTS:            NOR300 cells:        6
+ABC RESULTS:            OR2101 cells:        1
+ABC RESULTS:        internal signals:       88
+ABC RESULTS:           input signals:        4
+ABC RESULTS:          output signals:        8
+Removing temp directory.
+
+15.7. Extracting gate netlist of module `\instruction_fsm' to `<abc-temp-dir>/input.blif'..
+Extracted 236 gates and 276 wires to a netlist network with 38 inputs and 44 outputs.
+
+15.7.1. Executing ABC.
+Running ABC command: <yosys-exe-dir>/yosys-abc -s -f <abc-temp-dir>/abc.script 2>&1
+ABC: ABC command line: "source <abc-temp-dir>/abc.script".
+ABC: 
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_lib -w /labroot/pdk_c1d_overlay/sclc1d/libs.ref/digital_c1d/lib/c1d_core_typ.lib 
+ABC: Parsing finished successfully.  Parsing time =     0.01 sec
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "DFCL11".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "DFFL11".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "DFPC11".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "DFPR11".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "LTCH11".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "LTCL11".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "LTPC11".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "LTPR11".
+ABC: Scl_LibertyReadGenlib() skipped cell "DEC24H" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "DEC24L" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "TBUF01".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "TINV01".
+ABC: Library "c1d_core_typ" from "/labroot/pdk_c1d_overlay/sclc1d/libs.ref/digital_c1d/lib/c1d_core_typ.lib" has 51 cells (10 skipped: 8 seq; 2 tri-state; 0 no func; 2 dont_use).  Time =     0.01 sec
+ABC: Memory =    1.32 MB. Time =     0.01 sec
+ABC: Warning: Detected 3 multi-output gates (for example, "CDRI02").
+ABC: + strash 
+ABC: + ifraig 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + retime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+15.7.2. Re-integrating ABC results.
+ABC RESULTS:            ADNR01 cells:        3
+ABC RESULTS:            AND201 cells:        1
+ABC RESULTS:            AND301 cells:        1
+ABC RESULTS:            AND401 cells:        4
+ABC RESULTS:            AND501 cells:        3
+ABC RESULTS:            INVR01 cells:       11
+ABC RESULTS:            MX2101 cells:       26
+ABC RESULTS:            NND201 cells:       10
+ABC RESULTS:            NND300 cells:        3
+ABC RESULTS:            NND401 cells:        2
+ABC RESULTS:            NND501 cells:        1
+ABC RESULTS:            NOR200 cells:        6
+ABC RESULTS:            NOR300 cells:        9
+ABC RESULTS:            NOR401 cells:        1
+ABC RESULTS:            NOR501 cells:        1
+ABC RESULTS:            NOR601 cells:        1
+ABC RESULTS:            OR2101 cells:        3
+ABC RESULTS:            OR3101 cells:        1
+ABC RESULTS:            OR4101 cells:        1
+ABC RESULTS:            ORND01 cells:        6
+ABC RESULTS:            XNR201 cells:        1
+ABC RESULTS:        internal signals:      194
+ABC RESULTS:           input signals:       38
+ABC RESULTS:          output signals:       44
+Removing temp directory.
+
+15.8. Extracting gate netlist of module `\register_file_8x8' to `<abc-temp-dir>/input.blif'..
+Extracted 445 gates and 536 wires to a netlist network with 90 inputs and 88 outputs.
+
+15.8.1. Executing ABC.
+Running ABC command: <yosys-exe-dir>/yosys-abc -s -f <abc-temp-dir>/abc.script 2>&1
+ABC: ABC command line: "source <abc-temp-dir>/abc.script".
+ABC: 
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_lib -w /labroot/pdk_c1d_overlay/sclc1d/libs.ref/digital_c1d/lib/c1d_core_typ.lib 
+ABC: Parsing finished successfully.  Parsing time =     0.01 sec
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "DFCL11".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "DFFL11".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "DFPC11".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "DFPR11".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "LTCH11".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "LTCL11".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "LTPC11".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "LTPR11".
+ABC: Scl_LibertyReadGenlib() skipped cell "DEC24H" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "DEC24L" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "TBUF01".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "TINV01".
+ABC: Library "c1d_core_typ" from "/labroot/pdk_c1d_overlay/sclc1d/libs.ref/digital_c1d/lib/c1d_core_typ.lib" has 51 cells (10 skipped: 8 seq; 2 tri-state; 0 no func; 2 dont_use).  Time =     0.01 sec
+ABC: Memory =    1.32 MB. Time =     0.01 sec
+ABC: Warning: Detected 3 multi-output gates (for example, "CDRI02").
+ABC: + strash 
+ABC: + ifraig 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + retime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+15.8.2. Re-integrating ABC results.
+ABC RESULTS:            AOI401 cells:       64
+ABC RESULTS:            INVR01 cells:       11
+ABC RESULTS:            MX2101 cells:       64
+ABC RESULTS:            NND201 cells:        9
+ABC RESULTS:            NND401 cells:       16
+ABC RESULTS:            NOR200 cells:        8
+ABC RESULTS:            NOR300 cells:       13
+ABC RESULTS:            OR2101 cells:        8
+ABC RESULTS:            OR3101 cells:        1
+ABC RESULTS:        internal signals:      358
+ABC RESULTS:           input signals:       90
+ABC RESULTS:          output signals:       88
+Removing temp directory.
+
+15.9. Extracting gate netlist of module `\writeback_unit' to `<abc-temp-dir>/input.blif'..
+Extracted 19 gates and 46 wires to a netlist network with 27 inputs and 12 outputs.
+
+15.9.1. Executing ABC.
+Running ABC command: <yosys-exe-dir>/yosys-abc -s -f <abc-temp-dir>/abc.script 2>&1
+ABC: ABC command line: "source <abc-temp-dir>/abc.script".
+ABC: 
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_lib -w /labroot/pdk_c1d_overlay/sclc1d/libs.ref/digital_c1d/lib/c1d_core_typ.lib 
+ABC: Parsing finished successfully.  Parsing time =     0.01 sec
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "DFCL11".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "DFFL11".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "DFPC11".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "DFPR11".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "LTCH11".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "LTCL11".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "LTPC11".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "LTPR11".
+ABC: Scl_LibertyReadGenlib() skipped cell "DEC24H" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "DEC24L" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "TBUF01".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "TINV01".
+ABC: Library "c1d_core_typ" from "/labroot/pdk_c1d_overlay/sclc1d/libs.ref/digital_c1d/lib/c1d_core_typ.lib" has 51 cells (10 skipped: 8 seq; 2 tri-state; 0 no func; 2 dont_use).  Time =     0.01 sec
+ABC: Memory =    1.32 MB. Time =     0.01 sec
+ABC: Warning: Detected 3 multi-output gates (for example, "CDRI02").
+ABC: + strash 
+ABC: + ifraig 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + retime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+15.9.2. Re-integrating ABC results.
+ABC RESULTS:            AND201 cells:        1
+ABC RESULTS:            INVR01 cells:        2
+ABC RESULTS:            MX2101 cells:       11
+ABC RESULTS:            NOR200 cells:        1
+ABC RESULTS:            NOR300 cells:        1
+ABC RESULTS:        internal signals:        7
+ABC RESULTS:           input signals:       27
+ABC RESULTS:          output signals:       12
+Removing temp directory.
+
+16. Executing FLATTEN pass (flatten design).
+Using template $paramod\edureg8_top\DEBOUNCE_CYCLES=20000\BLINK_CYCLES=250000 for cells of type $paramod\edureg8_top\DEBOUNCE_CYCLES=20000\BLINK_CYCLES=250000.
+Using template $paramod\synchronizer_debounce\DEBOUNCE_CYCLES=20000 for cells of type $paramod\synchronizer_debounce\DEBOUNCE_CYCLES=20000.
+Using template instruction_decoder for cells of type instruction_decoder.
+Using template instruction_fsm for cells of type instruction_fsm.
+Using template alu_8bit for cells of type alu_8bit.
+Using template writeback_unit for cells of type writeback_unit.
+Using template register_file_8x8 for cells of type register_file_8x8.
+Using template $paramod\display_controller\BLINK_CYCLES=250000 for cells of type $paramod\display_controller\BLINK_CYCLES=250000.
+<suppressed ~8 debug messages>
+No more expansions possible.
+Deleting now unused module $paramod\display_controller\BLINK_CYCLES=250000.
+Deleting now unused module $paramod\edureg8_top\DEBOUNCE_CYCLES=20000\BLINK_CYCLES=250000.
+Deleting now unused module $paramod\synchronizer_debounce\DEBOUNCE_CYCLES=20000.
+Deleting now unused module alu_8bit.
+Deleting now unused module instruction_decoder.
+Deleting now unused module instruction_fsm.
+Deleting now unused module register_file_8x8.
+Deleting now unused module writeback_unit.
+
+17. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \edureg8_chip..
+Removed 5 unused cells and 1075 unused wires.
+<suppressed ~116 debug messages>
+
+18. Executing CHECK pass (checking for obvious problems).
+checking module edureg8_chip..
+found and reported 0 problems.
+
+19. Printing statistics.
+
+=== edureg8_chip ===
+
+   Number of wires:                640
+   Number of wire bits:            947
+   Number of public wires:          63
+   Number of public wire bits:     250
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                790
+     ADNR01                         40
+     ADOR16                          8
+     AND201                         28
+     AND301                          5
+     AND401                          9
+     AND501                          6
+     AND601                          2
+     AOI401                         64
+     CDRI01                          1
+     DFCL11                        150
+     INVR01                         43
+     INVR04                         26
+     MX201B                          1
+     MX2101                        123
+     NND201                         41
+     NND300                          8
+     NND401                         18
+     NND501                          1
+     NOR200                         80
+     NOR300                         61
+     NOR401                          1
+     NOR501                          2
+     NOR601                          1
+     OR2101                         18
+     OR3101                          3
+     OR4101                          9
+     ORND01                         20
+     XNR201                         19
+     XOR201                          2
+
+   Chip area for module '\edureg8_chip': 2626.040000
+
+20. Executing Verilog backend.
+Dumping module `\edureg8_chip'.
+
+Warnings: 1 unique messages, 1 total
+End of script. Logfile hash: fb7d1d44cc
+CPU: user 1.16s system 0.03s, MEM: 27.13 MB total, 20.64 MB resident
+Yosys 0.9 (git sha1 1979e0b, gcc 13.3.0-6ubuntu2~24.04.1 -fPIC -Os)
+Time spent: 16% 18x opt_clean (0 sec), 13% 16x opt_expr (0 sec), ...
